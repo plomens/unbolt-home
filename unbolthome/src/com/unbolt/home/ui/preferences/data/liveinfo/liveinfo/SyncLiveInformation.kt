@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.ui.preferences.data.liveinfo
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import com.unbolt.home.preferences2.asState
+import kotlinx.coroutines.withContext
+
+@Composable
+fun SyncLiveInformation(
+    liveInformationManager: LiveInformationManager = liveInformationManager(),
+) {
+    val enabled by liveInformationManager.enabled.asState()
+    val endpoint by liveInformationManager.endpoint.asState()
+
+    LaunchedEffect(enabled, endpoint) {
+        if (enabled) {
+            getLiveInformation(endpoint)?.let { liveInformation ->
+                liveInformationManager.liveInformation.set(liveInformation)
+            }
+        }
+    }
+}

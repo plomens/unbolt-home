@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Workspace cell specs for 240dp-class displays (Rabbit R1: 240x320 dp).
+     Portrait rows are ~20-30dp once the dock, search bar and system bars are
+     subtracted, so the label is turned off and the 44dp icon is shrunk by
+     CellContentDimensions to the row height (Launcher3 hides labels the same
+     way when a cell cannot hold icon + label). Landscape has more height and
+     keeps a 10sp label. -->
+<cellSpecs xmlns:launcher="http://schemas.android.com/apk/res-auto">
+    <specs launcher:maxAspectRatio="@dimen/aspect_ratio_portrait">
+        <cellSpec
+            launcher:dimensionType="height"
+            launcher:maxAvailableSize="9999dp">
+            <iconDrawablePadding launcher:fixedSize="2dp"/>
+            <iconSize launcher:fixedSize="44dp"/>
+            <iconTextSize launcher:fixedSize="0sp"/>
+        </cellSpec>
+    </specs>
+    <specs launcher:maxAspectRatio="@dimen/aspect_ratio_landscape">
+        <cellSpec
+            launcher:dimensionType="height"
+            launcher:maxAvailableSize="9999dp">
+            <iconDrawablePadding launcher:fixedSize="2dp"/>
+            <iconSize launcher:fixedSize="36dp"/>
+            <iconTextSize launcher:fixedSize="10sp"/>
+        </cellSpec>
+    </specs>
+</cellSpecs>

@@ -1,0 +1,29 @@
+appId: com.unbolt.home
+name: Settings — theme presets reachable, selectable and applied
+---
+# Rewritten for 0.21.38 and made locale-proof: the device runs en-GB, where the
+# group header reads COLOURS rather than the en-US COLORS. The deep link may
+# land on the dashboard or on the Style section depending on prior navigation,
+# so entering the section is conditional.
+- launchApp: com.unbolt.home
+- runFlow:
+    when:
+      visible: "Close"
+    commands:
+      - tapOn: "Close"
+- runFlow:
+    when:
+      visible: "Start on Home"
+    commands:
+      - tapOn: "Start on Home"
+- openLink: "unbolthome://settings/appearance"
+- assertVisible: "THEME PRESET"
+- assertVisible: "Orbit Ice"
+- assertVisible: "Obsidian"
+# Selecting a preset must keep the settings screen alive.
+- tapOn: "Obsidian"
+- assertVisible: "THEME PRESET"
+- assertVisible: "Selected: Obsidian"
+# Put the default back so the flow leaves no trace.
+- tapOn: "Orbit Ice"
+- assertVisible: "Selected: Orbit Ice"

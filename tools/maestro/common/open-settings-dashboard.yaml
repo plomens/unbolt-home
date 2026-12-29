@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026, Unbolt Inc.
+# Shared start for settings e2e flows: bring the play build to the front,
+# dismiss first-run overlays and open the settings dashboard.
+# Deep links are not used: with both builds installed the resolver sends
+# unbolthome:// to com.unbolt.home instead of com.unbolt.home.play.
+appId: com.unbolt.home.play
+---
+- stopApp
+- launchApp
+- runFlow:
+    when:
+      visible: "Close"
+    commands:
+      - tapOn:
+          text: "Close"
+          optional: true
+- runFlow:
+    when:
+      visible: "Start on Home"
+    commands:
+      - tapOn:
+          text: "Start on Home"
+          optional: true
+- waitForAnimationToEnd
+# Open the launcher popup. A raw long press is done by the runner first (adb
+# input swipe with an explicit duration); this fallback keeps the flow runnable
+# on its own.
+- runFlow:
+    when:
+      notVisible: "Home settings"
+    commands:
+      - longPressOn:
+          point: "50%,50%"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Home settings"
+    timeout: 8000
+- tapOn: "Home settings"
+# The dashboard restores its last scroll position; normalise to the top so
+# every card scroll below starts from a known place.
+- scrollUntilVisible:
+    element:
+      text: "Search every setting.*"
+    direction: UP

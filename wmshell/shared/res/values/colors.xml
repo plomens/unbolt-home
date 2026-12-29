@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="materialColorPrimaryContainer">#B9CBFF</color>
+    <color name="materialColorPrimary">#4A5C92</color>
+    <color name="materialColorOnPrimaryContainer">#001946</color>
+</resources>

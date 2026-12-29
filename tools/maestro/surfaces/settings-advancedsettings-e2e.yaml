@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026, Unbolt Inc.
+# E2E: the Advanced (More) controls are exercised and left in their original
+# state. Tutorial replay/reset and "Reply to the team" are skipped: they leave
+# the settings UI (overlay / mail composer) - see test-reports/home-settings-e2e.md.
+appId: com.unbolt.home.play
+name: settings-advancedsettings-e2e - Advanced controls exercised and restored
+---
+- runFlow: "../common/open-settings-dashboard.yaml"
+- scrollUntilVisible:
+    element:
+      text: "More"
+    direction: DOWN
+- tapOn:
+    text: "More"
+    index: 0
+- extendedWaitUntil:
+    visible: "Automatically check for updates"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "Automatically check for updates"
+    direction: UP
+# About opens its screen; Back returns.
+- tapOn:
+    text: "About"
+    index: 0
+- assertNotVisible: "Credits"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Credits"
+    timeout: 15000
+# Credits opens its screen; Back returns.
+- tapOn: "Credits"
+- assertNotVisible: "Licences"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Licences"
+    timeout: 15000
+# Licences opens the acknowledgements; Back returns.
+- tapOn: "Licences"
+- assertNotVisible: "Replay tutorial"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Replay tutorial"
+    timeout: 15000
+# Updates and release messages opens its screen; Back returns.
+- scrollUntilVisible:
+    element:
+      text: "Updates and release messages"
+    direction: DOWN
+- tapOn: "Updates and release messages"
+- assertNotVisible: "Automatically check for updates"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Automatically check for updates"
+    timeout: 15000
+# Automatically check for updates: off then back on.
+- tapOn: "Automatically check for updates"
+- tapOn: "Automatically check for updates"
+# Release messages: off then back on.
+- tapOn: "Release messages"
+- tapOn: "Release messages"
+# Developer opens its screen; Back returns.
+- scrollUntilVisible:
+    element:
+      text: "Developer"
+    direction: DOWN
+- tapOn: "Developer"
+- assertNotVisible: "Feature flags"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Feature flags"
+    timeout: 15000
+# Feature flags opens its screen; Back returns.
+- tapOn: "Feature flags"
+- assertNotVisible: "Developer"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Developer"
+    timeout: 15000
+# Back returns to the settings dashboard: the app is still responsive.
+- pressKey: back
+- scrollUntilVisible:
+    element:
+      text: "Search every setting.*"
+    direction: UP

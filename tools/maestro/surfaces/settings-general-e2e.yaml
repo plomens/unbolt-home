@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026, Unbolt Inc.
+# E2E: every Style (General) control is exercised and left in its original state.
+# Sliders are not exercised: Maestro cannot address a Compose slider (no text or
+# id, coordinates are a guess) - see test-reports/home-settings-e2e.md.
+appId: com.unbolt.home.play
+name: settings-general-e2e - Style controls exercised and restored
+---
+- runFlow: "../common/open-settings-dashboard.yaml"
+- scrollUntilVisible:
+    element:
+      text: "Style"
+    direction: DOWN
+- tapOn:
+    text: "Style"
+    index: 0
+- scrollUntilVisible:
+    element:
+      text: "Search every setting.*"
+    direction: UP
+- scrollUntilVisible:
+    element:
+      text: "ICONS"
+    direction: UP
+# ICONS group: each navigation row must open its screen (the next row leaves
+# the hierarchy) and Back must return to the Style list.
+- tapOn: "ICONS"
+- tapOn: "Icon pack"
+- assertNotVisible: "Theme icons"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Theme icons"
+    timeout: 15000
+- tapOn: "Theme icons"
+- assertNotVisible: "Icon shape"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Icon shape"
+    timeout: 15000
+- tapOn: "Icon shape"
+- assertNotVisible: "Icon troubleshooting"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Icon troubleshooting"
+    timeout: 15000
+- tapOn: "Icon troubleshooting"
+- assertNotVisible: "Icon pack"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Icon pack"
+    timeout: 15000
+# COLOURS group: colour row opens the picker (Back closes it), rotation toggles.
+- tapOn: "COLOURS"
+- scrollUntilVisible:
+    element:
+      text: "Home screen rotation"
+    direction: DOWN
+# "Home" is also the bottom dock tab, so anchor the colour row above the
+# rotation row instead of using index.
+- tapOn:
+    text: "Home"
+    above: "Home screen rotation"
+- assertNotVisible: "COLOURS"
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Home screen rotation"
+    timeout: 15000
+- tapOn: "Home screen rotation"
+- tapOn: "Home screen rotation"
+- scrollUntilVisible:
+    element:
+      text: "Colour mapping"
+    direction: DOWN
+- tapOn: "Colour mapping"
+- pressKey: back
+# HAPTICS group: toggle the switch twice and fire the test.
+- scrollUntilVisible:
+    element:
+      text: "HAPTICS"
+    direction: DOWN
+- tapOn: "HAPTICS"
+- scrollUntilVisible:
+    element:
+      text: "Haptic feedback"
+    direction: DOWN
+- tapOn: "Haptic feedback"
+- tapOn: "Haptic feedback"
+- tapOn: "Test haptics"
+# Back returns to the settings dashboard: the app is still responsive.
+- pressKey: back
+- scrollUntilVisible:
+    element:
+      text: "Search every setting.*"
+    direction: UP

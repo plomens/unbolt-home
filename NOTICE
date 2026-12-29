@@ -1,0 +1,44 @@
+Unbolt Home
+Copyright 2026, Unbolt Inc.
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. The full text is in LICENSE (identical copy in COPYING).
+
+Unbolt Home is an unofficial fork. It is not affiliated with, endorsed by or
+supported by the Lawnchair project, the Android Open Source Project, Google or
+Samsung.
+
+Third-party components
+----------------------
+| Component                | What we use                                   | Licence      | Copyright holder                          |
+| Lawnchair 16-dev         | Launcher core, rebranded as com.unbolt.home   | Apache-2.0   | 2024, Lawnchair and contributors          |
+| AOSP Launcher3           | Launcher, Quickstep, iconloaderlib libraries  | Apache-2.0   | 2005-2024, The Android Open Source Project |
+| AndroidX / Material      | Support libraries linked by Gradle            | Apache-2.0   | The Android Open Source Project           |
+
+The Apache-2.0 text that applies to the derived launcher core is kept verbatim
+in LICENSE.txt. Where the two licences differ, GPL-3.0-or-later applies to
+Unbolt Home's own code and Apache-2.0 to the derived launcher core.
+
+Upstream attribution (required by Apache-2.0, section 4):
+
+  Lawnchair 16-dev — https://github.com/LawnchairLauncher/lawnchair
+  Copyright 2024, Lawnchair and contributors — Apache-2.0
+
+  AOSP Launcher3 — https://source.android.com
+  Copyright 2005-2024, The Android Open Source Project — Apache-2.0
+
+Fork modifications are Copyright 2026, Unbolt Inc. — GPL-3.0-or-later.
+
+Third-party components and their licences are also listed in the app under
+More -> Credits.
+
+Trademarks
+----------
+"Unbolt", "Unbolt One", "Unbolt Home", "Unbolt Hub", "Unbolt Manager",
+"PolyQon", "RootForge" and "Orbit" are trademarks of Unbolt Inc. The GPL grants
+rights to the code only; it grants no trademark rights. Forks and derivative
+works must use their own name, logo and branding, and must not present
+themselves as official Unbolt releases. See BRAND-POLICY.md.

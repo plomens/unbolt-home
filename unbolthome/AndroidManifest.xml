@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+/*
+**
+** Copyright (c) 2021, Lawnchair
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Optional smartspace weather only; requested at runtime when enabled. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.MANAGE_USERS" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.STATUS_BAR_SERVICE" tools:ignore="ProtectedPermissions"/>
+    <uses-permission android:name="android.permission.SUSPEND_APPS" tools:ignore="ProtectedPermissions" />
+
+    <!-- Support non-cellular enabled devices -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!--override minSdk declared in it-->
+    <uses-sdk tools:overrideLibrary="com.kieronquinn.app.smartspacer.sdk" />
+
+    <!--
+      The READ_SETTINGS / WRITE_SETTINGS declarations live in AndroidManifest-common.xml
+      and must NOT be removed here: LauncherProvider is exported behind exactly those
+      two permissions, so removing the declarations left the provider permanently
+      unreachable. They are `signature` permissions and every Unbolt app is signed with
+      the same key, so the suite can hold them; an unsigned third-party app cannot.
+    -->
+    <permission
+        android:name="${packageName}.permission.HOTSEAT_EDU"
+        tools:node="remove" />
+
+    <!--
+    Component export policy:
+      * `exported="true"` only for components the *system* or another app must start:
+        the HOME/launcher activity (in quickstep/AndroidManifest-launcher.xml), the
+        settings activity (Settings -> App -> Preferences), the shortcut/pin contracts
+        (CREATE_SHORTCUT, APPLY_ICONS, GESTURE_SANDBOX, GESTURE_ONBOARDING_ALL_SET,
+        PICK, CONFIRM_PIN_*), the device-admin receiver, the notification listener,
+        Quickstep's TouchInteractionService, the search indexables provider and the
+        settings content provider. Every one of those is either permission-protected or
+        only opens UI.
+      * `exported="false"` (now declared explicitly, never left to the platform default)
+        for everything that is only reachable from inside this app: settings shortcuts,
+        app pairs, blank/smartspace stubs, the bug-report receiver/uploader, the
+        accessibility service, the appwidget provider and all file/suggestion providers.
+    -->
+    <application android:allowBackup="false">
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
+
+        <!--
+        Settings surface. Stays exported: Settings launches ACTION_APPLICATION_PREFERENCES
+        implicitly for the "App info -> Preferences" entry, and the unbolthome:// deep link
+        is how the other Unbolt apps open the matching page. It only shows preferences.
+        -->
+        <activity
+            android:name="com.unbolt.home.ui.preferences.PreferenceActivity"
+            android:autoRemoveFromRecents="true"
+            android:exported="true"
+            android:label="@string/settings_button_text"
+            android:icon="@mipmap/ic_settings"
+            android:theme="@style/Theme.UnboltHome"
+            android:windowSoftInputMode="adjustResize"
+            android:enableOnBackInvokedCallback="true">
+            <intent-filter android:priority="1">
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="unbolthome" android:host="settings" android:pathPrefix="/" />
+            </intent-filter>
+        </activity>
+
+        <!--
+        Shortcut picker (ACTION_CREATE_SHORTCUT). Stays exported: the shortcut picker is
+        driven by whatever host app the user pins the shortcut to, which resolves this
+        activity from its own process.
+        -->
+        <activity
+            android:label="@string/unbolthome_actions"
+            android:icon="@mipmap/ic_launcher_home"
+            android:name="com.unbolt.home.gestures.ui.UnboltHomeShortcutActivity"
+            android:exported="true"
+            android:theme="@style/Theme.UnboltHome">
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!--
+        Shortcut target for the gesture shortcuts created above. Internal: created and
+        launched by this app only (the shortcut's Intent targets this component and is
+        started with the app's own identity), so it does not need to be exported.
+        -->
+        <activity
+            android:name="com.unbolt.home.gestures.ui.RunHandlerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.UnboltHome">
+            <intent-filter>
+                <action android:name="com.unbolt.home.START_ACTION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name="com.unbolt.home.launcher.secondarydisplay.SecondaryDisplayLauncher"
+            tools:node="remove" />
+
+        <!--
+        Icon-pack entry point. Stays exported: the icon-pack contract
+        (com.unbolt.home.APPLY_ICONS with the package name extra) is what icon pack
+        managers call; the activity only shows a confirmation sheet before applying.
+        -->
+        <activity
+            android:name="com.unbolt.home.ui.ApplyIconPackActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Transparent">
+            <intent-filter>
+                <action android:name="com.unbolt.home.APPLY_ICONS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Internal stubs: no intent filters, only started by this app. -->
+        <activity
+            android:name="com.unbolt.home.BlankActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Transparent" />
+
+        <!--
+        First-run tour. Started by UnboltHomeLauncher on the first process start after
+        install while prefs2.tutorialSeen is clear; internal, never launched by the system.
+        -->
+        <activity
+            android:name="com.unbolt.home.ui.preferences.TutorialActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.Transparent" />
+
+
+        <activity
+            android:name="com.unbolt.home.smartspace.SmartspacePreferencesShortcut"
+            android:exported="false"
+            android:theme="@style/Theme.Transparent" />
+
+        <!--
+        Device-admin receiver for double-tap-to-sleep. Must stay exported: the system
+        binds it with BIND_DEVICE_ADMIN when the user enables the admin, and the
+        permission is enforced by the platform.
+        -->
+        <receiver
+            android:name="com.unbolt.home.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin"
+            android:description="@string/dt2s_admin_hint"
+            android:exported="true"
+            android:label="@string/unbolt_app_label"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/sleep_policy" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.unbolt.home.UnboltHomeAccessibilityService"
+            android:exported="false"
+            android:label="@string/unbolt_app_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <provider
+            android:name="com.unbolt.home.bugreport.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <provider
+            android:name="com.unbolt.home.search.UnboltHomeRecentSuggestionProvider"
+            android:authorities="${applicationId}.search.UnboltHomeRecentSuggestionProvider"
+            android:syncable="true"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.unbolt.home.bugreport.BugReportReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="${applicationId}.bugreport.COPY" />
+                <action android:name="${applicationId}.bugreport.UPLOAD" />
+                <action android:name="${applicationId}.bugreport.UPLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.unbolt.home.bugreport.UploaderService"
+            android:enabled="true"
+            android:exported="false"
+            android:process=":bugReport"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- App pairs are started by the pinned shortcut, whose Intent runs as this app. -->
+        <activity
+            android:name="com.unbolt.home.polyqon.AppPairActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <receiver
+            android:name="com.unbolt.home.polyqon.AppPairPinReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.unbolt.home.smartspace.SmartspaceAppWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smartspace_appwidget_info" />
+        </receiver>
+
+        <meta-data
+            android:name="xyz.paphonb.quickstepswitcher.minSdk"
+            android:value="${quickstepMinSdk}" />
+
+        <meta-data
+            android:name="xyz.paphonb.quickstepswitcher.maxSdk"
+            android:value="${quickstepMaxSdk}" />
+
+        <provider
+            android:name="org.chickenhook.restrictionbypass.BypassProvider"
+            android:authorities="${applicationId}.restrictionbypass"
+            tools:node="remove"/>
+
+        <!-- Declared by androidx.slice with no export attribute; pin it to false explicitly. -->
+        <activity
+            android:name="androidx.slice.compat.SlicePermissionActivity"
+            android:exported="false"
+            tools:node="merge" />
+    </application>
+</manifest>

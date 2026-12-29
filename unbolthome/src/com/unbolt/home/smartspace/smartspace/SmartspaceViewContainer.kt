@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.smartspace
+
+import android.content.Context
+import android.graphics.Rect
+import android.graphics.RectF
+import android.util.AttributeSet
+import android.view.LayoutInflater
+import android.view.MotionEvent
+import android.view.View
+import android.widget.FrameLayout
+import com.unbolt.home.UnboltHomeLauncher
+import com.unbolt.home.launcher
+import com.unbolt.home.ui.preferences.PreferenceActivity
+import com.unbolt.home.ui.preferences.navigation.Smartspace
+import com.unbolt.home.launcher.CheckLongPressHelper
+import com.unbolt.home.launcher.InvariantDeviceProfile
+import com.unbolt.home.launcher.R
+import com.unbolt.home.launcher.logging.StatsLogManager
+import com.unbolt.home.launcher.views.OptionsPopupView
+
+class SmartspaceViewContainer @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    private val previewMode: Boolean = false,
+) : FrameLayout(context, attrs) {
+
+    private val longPressHelper = CheckLongPressHelper(this) { performLongClick() }
+    private val smartspaceView: View
+
+    init {
+        val inflater = LayoutInflater.from(context)
+        smartspaceView = inflater.inflate(R.layout.smartspace_enhanced, this, false) as BcSmartspaceView
+        smartspaceView.previewMode = previewMode
+        val dp = InvariantDeviceProfile.INSTANCE.get(context).getDeviceProfile(context)
+        val leftPadding = dp.widgetPadding.left
+        val rightPadding = dp.widgetPadding.right
+        smartspaceView.setPadding(leftPadding, top, rightPadding, bottom)
+        setOnLongClickListener {
+            openOptions()
+            true
+        }
+        addView(smartspaceView)
+    }
+
+    private fun openOptions() {
+        if (previewMode) return
+
+        val launcher = context.launcher
+        val pos = Rect()
+        launcher.dragLayer.getDescendantRectRelativeToSelf(smartspaceView, pos)
+        OptionsPopupView.show<UnboltHomeLauncher>(launcher, RectF(pos), listOf(getCustomizeOption()), true)
+    }
+
+    private fun getCustomizeOption() = OptionsPopupView.OptionItem(
+        context,
+        R.string.action_customize,
+        R.drawable.ic_setting,
+        StatsLogManager.LauncherEvent.IGNORE,
+    ) {
+        context.startActivity(PreferenceActivity.createIntent(context, Smartspace))
+        true
+    }
+
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
+        longPressHelper.onTouchEvent(ev)
+        return longPressHelper.hasPerformedLongPress()
+    }
+
+    override fun onTouchEvent(ev: MotionEvent): Boolean {
+        longPressHelper.onTouchEvent(ev)
+        return true
+    }
+
+    override fun cancelLongPress() {
+        super.cancelLongPress()
+        longPressHelper.cancelLongPress()
+    }
+}

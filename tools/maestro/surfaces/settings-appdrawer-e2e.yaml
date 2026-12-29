@@ -1,0 +1,129 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026, Unbolt Inc.
+# E2E: every App drawer control is exercised and left in its original state.
+# Sliders are not exercised: Maestro cannot address a Compose slider - see
+# test-reports/home-settings-e2e.md.
+appId: com.unbolt.home.play
+name: settings-appdrawer-e2e - App drawer controls exercised and restored
+---
+- runFlow: "../common/open-settings-dashboard.yaml"
+- scrollUntilVisible:
+    element:
+      text: "Apps"
+    direction: DOWN
+- tapOn:
+    text: "Apps"
+    index: 0
+- extendedWaitUntil:
+    visible: "LAYOUT"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "LAYOUT"
+    direction: UP
+# Groups start collapsed (LAYOUT is expanded by default); expand the rest.
+- scrollUntilVisible:
+    element:
+      text: "GENERAL"
+    direction: DOWN
+- tapOn: "GENERAL"
+- scrollUntilVisible:
+    element:
+      text: "STYLE"
+    direction: DOWN
+- tapOn: "STYLE"
+- scrollUntilVisible:
+    element:
+      text: "GRID & ICONS"
+    direction: DOWN
+- tapOn: "GRID & ICONS"
+# Drawer tabs: off then back on.
+- scrollUntilVisible:
+    element:
+      text: "Drawer tabs"
+    direction: UP
+- tapOn: "Drawer tabs"
+- tapOn: "Drawer tabs"
+# Hidden apps opens its screen; Back returns.
+- tapOn: "Hidden apps"
+- extendedWaitUntil:
+    visible: "Inverse selection"
+    timeout: 15000
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Drawer tabs"
+    timeout: 15000
+# Search bar at the bottom.
+- tapOn: "Search bar at the bottom"
+- tapOn: "Search bar at the bottom"
+# Suggestions opens its screen; Back returns.
+- tapOn: "Suggestions"
+- extendedWaitUntil:
+    visible: "Suggestions provider"
+    timeout: 15000
+- pressKey: back
+- extendedWaitUntil:
+    visible: "Drawer tabs"
+    timeout: 15000
+# Work-profile tab background.
+- scrollUntilVisible:
+    element:
+      text: "Work-profile tab background"
+    direction: DOWN
+- tapOn: "Work-profile tab background"
+- tapOn: "Work-profile tab background"
+# Show background behind search bar.
+- scrollUntilVisible:
+    element:
+      text: "Show background behind search bar"
+    direction: DOWN
+- tapOn: "Show background behind search bar"
+- tapOn: "Show background behind search bar"
+# Vertical grid list: open the sheet, dismiss it without changing the value.
+- scrollUntilVisible:
+    element:
+      text: "Vertical grid"
+    direction: DOWN
+- tapOn: "Vertical grid"
+- pressKey: back
+# Alphabetical list: open the sheet, dismiss it.
+- scrollUntilVisible:
+    element:
+      text: "Alphabetical"
+    direction: DOWN
+- tapOn: "Alphabetical"
+- pressKey: back
+# Show labels.
+- scrollUntilVisible:
+    element:
+      text: "Show labels"
+    direction: DOWN
+- tapOn: "Show labels"
+- tapOn: "Show labels"
+# Two-line app names.
+- scrollUntilVisible:
+    element:
+      text: "Two-line app names"
+    direction: DOWN
+- tapOn: "Two-line app names"
+- tapOn: "Two-line app names"
+# Remember position.
+- scrollUntilVisible:
+    element:
+      text: "Remember position"
+    direction: DOWN
+- tapOn: "Remember position"
+- tapOn: "Remember position"
+# Show scrollbar.
+- scrollUntilVisible:
+    element:
+      text: "Show scrollbar"
+    direction: DOWN
+- tapOn: "Show scrollbar"
+- tapOn: "Show scrollbar"
+# Back returns to the settings dashboard: the app is still responsive.
+- pressKey: back
+- scrollUntilVisible:
+    element:
+      text: "Search every setting.*"
+    direction: UP

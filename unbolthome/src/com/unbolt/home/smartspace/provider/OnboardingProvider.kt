@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.smartspace.provider
+
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.graphics.drawable.Icon
+import androidx.core.content.edit
+import com.unbolt.home.preferences.preferenceManager
+import com.unbolt.home.smartspace.model.SmartspaceAction
+import com.unbolt.home.smartspace.model.SmartspaceScores
+import com.unbolt.home.smartspace.model.SmartspaceTarget
+import com.unbolt.home.util.getApkVersionComparison
+import com.unbolt.home.launcher.LauncherPrefs.Companion.getPrefs
+import com.unbolt.home.launcher.R
+import com.unbolt.home.launcher.util.OnboardingPrefs
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
+
+class OnboardingProvider(context: Context) :
+    SmartspaceDataSource(
+        context,
+        R.string.smartspace_onboarding,
+        { smartspaceOnboarding },
+    ) {
+
+    companion object {
+        const val PREF_UNBOLT_HOME_MAJOR_VERSION = "pref_unbolthomeMajorVersion"
+        const val PREF_HAS_OPENED_SETTINGS = "pref_hasOpenedSettings"
+
+        private val HOME_BOUNCE_KEY = OnboardingPrefs.HOME_BOUNCE_SEEN.sharedPrefKey
+        private val PREF_KEYS = setOf(
+            PREF_UNBOLT_HOME_MAJOR_VERSION,
+            PREF_HAS_OPENED_SETTINGS,
+            HOME_BOUNCE_KEY,
+        )
+
+        private const val REQUEST_CODE_SETTINGS = 1
+    }
+    private val prefs = getPrefs(context)
+
+    private val lawnSettingsIntent: Intent = Intent(Intent.ACTION_APPLICATION_PREFERENCES)
+        .setPackage(context.packageName)
+
+    private val lawnSettingsPendingIntent: PendingIntent = PendingIntent.getActivity(
+        context,
+        REQUEST_CODE_SETTINGS,
+        lawnSettingsIntent,
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    /** No-op. */
+    private val lawnOnboardingPendingIntent: PendingIntent = lawnSettingsPendingIntent
+
+    override val internalTargets = callbackFlow {
+        val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener {
+                sharedPreferences,
+                key,
+            ->
+            if (key == null) return@OnSharedPreferenceChangeListener
+
+            val isRelevant = when (sharedPreferences) {
+                prefs -> key in PREF_KEYS
+                else -> false
+            }
+            if (!isRelevant) return@OnSharedPreferenceChangeListener
+
+            trySend(listOfNotNull(getSmartspaceTarget()))
+        }
+
+        prefs.registerOnSharedPreferenceChangeListener(prefsListener)
+
+        trySend(listOfNotNull(getSmartspaceTarget()))
+
+        awaitClose {
+            prefs.unregisterOnSharedPreferenceChangeListener(prefsListener)
+        }
+    }
+
+    private fun hasSeenHomeBounce(): Boolean {
+        return prefs.getBoolean(HOME_BOUNCE_KEY, false)
+    }
+
+    private fun hasSeenSettings(): Boolean {
+        return prefs.getBoolean(PREF_HAS_OPENED_SETTINGS, false)
+    }
+
+    private fun hasRecentlyUpgradedMajor(): Boolean {
+        return context.getApkVersionComparison().first[0] > prefs.getInt(PREF_UNBOLT_HOME_MAJOR_VERSION, 123456)
+    }
+
+    private fun getSmartspaceTarget(): SmartspaceTarget? {
+        return when {
+            !hasSeenHomeBounce() -> {
+                SmartspaceTarget(
+                    id = "onboarding-swipe",
+                    headerAction = SmartspaceAction(
+                        id = "onboarding-swipe-action",
+                        icon = null,
+                        title = context.getString(R.string.onboarding_welcome),
+                        subtitle = context.getString(R.string.onboarding_swipe_up),
+                        pendingIntent = null,
+                    ),
+                    score = SmartspaceScores.SCORE_ONBOARDING,
+                    featureType = SmartspaceTarget.FeatureType.FEATURE_ONBOARDING,
+                )
+            }
+
+            !hasSeenSettings() -> {
+                SmartspaceTarget(
+                    id = "onboarding-settings",
+                    headerAction = SmartspaceAction(
+                        id = "onboarding-settings-action",
+                        icon = Icon.createWithResource(context, R.drawable.ic_lightbulb),
+                        title = context.getString(R.string.onboarding_open_settings_title),
+                        subtitle = context.getString(R.string.onboarding_open_settings_subtitle),
+                        pendingIntent = lawnSettingsPendingIntent,
+                    ),
+                    score = SmartspaceScores.SCORE_ONBOARDING,
+                    featureType = SmartspaceTarget.FeatureType.FEATURE_ONBOARDING,
+                )
+            }
+
+            hasRecentlyUpgradedMajor() -> {
+                // Record the major version so this fires once per upgrade, then
+                // surface the "what's new" onboarding card.
+                prefs.edit { putInt(PREF_UNBOLT_HOME_MAJOR_VERSION, context.getApkVersionComparison().first[0]) }
+                SmartspaceTarget(
+                    id = "onboarding-upgrade",
+                    headerAction = SmartspaceAction(
+                        id = "onboarding-upgrade-action",
+                        icon = Icon.createWithResource(context, R.drawable.ic_lightbulb),
+                        title = context.getString(R.string.onboarding_major_upgrade_title),
+                        subtitle = context.getString(R.string.onboarding_major_upgrade_subtitle),
+                        pendingIntent = lawnOnboardingPendingIntent,
+                    ),
+                    score = SmartspaceScores.SCORE_ONBOARDING,
+                    featureType = SmartspaceTarget.FeatureType.FEATURE_ONBOARDING,
+                )
+            }
+
+            else -> null
+        }
+    }
+}

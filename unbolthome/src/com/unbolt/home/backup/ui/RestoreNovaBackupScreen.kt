@@ -1,0 +1,260 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.backup.ui
+
+import android.app.Activity
+import android.content.Intent
+import android.widget.Toast
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
+import com.unbolt.home.backup.NovaBackupConverter.NovaBackupInfo
+import com.unbolt.home.backup.NovaBackupConverter.NovaImportSummary
+import com.unbolt.home.backup.ui.RestoreNovaBackupViewModel.Event
+import com.unbolt.home.backup.ui.RestoreNovaBackupViewModel.State
+import com.unbolt.home.ui.preferences.LocalIsExpandedScreen
+import com.unbolt.home.ui.preferences.LocalNavController
+import com.unbolt.home.ui.preferences.components.layout.PreferenceGroup
+import com.unbolt.home.ui.preferences.components.layout.PreferenceLayout
+import com.unbolt.home.ui.preferences.components.layout.PreferenceTemplate
+import com.unbolt.home.ui.preferences.navigation.RestoreNovaBackup
+import com.unbolt.home.util.BackHandler
+import com.unbolt.home.util.restartLauncher
+import com.unbolt.home.launcher.R
+import java.util.Base64
+import kotlinx.coroutines.flow.Flow
+
+fun NavGraphBuilder.restoreNovaBackupGraph() {
+    composable<RestoreNovaBackup> { backStackEntry ->
+        val route: RestoreNovaBackup = backStackEntry.toRoute()
+        val backupUri = remember {
+            String(Base64.getDecoder().decode(route.base64Uri)).toUri()
+        }
+        val viewModel: RestoreNovaBackupViewModel = viewModel()
+        DisposableEffect(key1 = null) {
+            viewModel.init(backupUri)
+            onDispose { }
+        }
+        RestoreNovaBackupScreen()
+    }
+}
+
+@Composable
+internal fun RestoreNovaBackupScreen(
+    viewModel: RestoreNovaBackupViewModel = viewModel(),
+) {
+    val state = viewModel.state.collectAsStateWithLifecycle()
+
+    CollectEvents(viewModel.events)
+
+    PreferenceLayout(
+        label = stringResource(id = R.string.restore_nova_backup),
+        backArrowVisible = !LocalIsExpandedScreen.current,
+    ) {
+        when (val stateValue = state.value) {
+            is State.Success -> {
+                RestoreNovaBackupContent(
+                    state = stateValue,
+                    onRestore = viewModel::restore,
+                )
+            }
+
+            is State.Loading -> RestoreNovaBackupLoading()
+
+            is State.Error -> RestoreNovaBackupError()
+        }
+    }
+}
+
+@Composable
+internal fun ColumnScope.RestoreNovaBackupContent(
+    state: State.Success,
+    onRestore: () -> Unit,
+) {
+    if (state.isRestoring) {
+        BackHandler {}
+    }
+
+    BackupInfoGroup(state.info)
+
+    state.summary?.let { summary ->
+        NovaImportSummaryGroup(summary)
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .padding(horizontal = 16.dp),
+    ) {
+        if (state.summary != null) {
+            RestartLauncherButton()
+        } else {
+            Button(
+                onClick = onRestore,
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .fillMaxWidth(),
+                enabled = !state.isRestoring,
+            ) {
+                Text(text = stringResource(id = R.string.action_restore))
+            }
+        }
+    }
+}
+
+@Composable
+private fun NovaImportSummaryGroup(summary: NovaImportSummary) {
+    PreferenceGroup(heading = stringResource(R.string.nova_import_summary_heading)) {
+        BackupInfoIntPreference(R.string.nova_app_label, summary.importedApps)
+        BackupInfoIntPreference(R.string.nova_widget_label, summary.importedWidgets)
+        BackupInfoIntPreference(R.string.nova_folder_label, summary.importedFolders)
+        BackupInfoIntPreference(R.string.nova_shortcut_label, summary.importedShortcuts)
+        BackupInfoIntPreference(R.string.nova_folder_items_label, summary.importedFolderItems)
+        BackupInfoIntPreference(
+            R.string.nova_drawer_group_folders_label,
+            summary.drawerGroupFoldersRestored,
+        )
+        if (summary.skippedItems > 0) {
+            BackupInfoStringPreference(
+                R.string.nova_skipped_items_label,
+                summary.skippedItems.toString(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RestartLauncherButton() {
+    val context = LocalContext.current
+    Button(
+        onClick = { restartLauncher(context) },
+        modifier = Modifier
+            .fillMaxWidth(),
+    ) {
+        Text(text = stringResource(id = R.string.action_restart_home))
+    }
+}
+
+@Composable
+private fun BackupInfoGroup(info: NovaBackupInfo) {
+    PreferenceGroup {
+        if (info.columns != null && info.rows != null) {
+            BackupInfoStringPreference(
+                R.string.nova_grid_label,
+                stringResource(R.string.nova_grid_value, info.columns, info.rows),
+            )
+        }
+        BackupInfoIntPreference(R.string.nova_dock_label, info.hotseatCount)
+        BackupInfoIntPreference(R.string.nova_app_label, info.appCount)
+        BackupInfoIntPreference(R.string.nova_widget_label, info.widgetCount)
+        BackupInfoIntPreference(R.string.nova_folder_label, info.folderCount)
+        BackupInfoIntPreference(R.string.nova_shortcut_label, info.shortcutCount)
+        BackupInfoStringPreference(R.string.nova_icon_pack_label, info.iconPackLabel)
+    }
+}
+
+@Composable
+private fun BackupInfoIntPreference(@StringRes labelRes: Int, value: Int?) {
+    if (value != null && value > 0) {
+        PreferenceTemplate(
+            title = { Text(text = stringResource(labelRes)) },
+            description = { Text(text = value.toString()) },
+        )
+    }
+}
+
+@Composable
+private fun BackupInfoStringPreference(@StringRes labelRes: Int, value: String?) {
+    if (!value.isNullOrEmpty()) {
+        PreferenceTemplate(
+            title = { Text(text = stringResource(labelRes)) },
+            description = { Text(text = value) },
+        )
+    }
+}
+
+@Composable
+private fun RestoreNovaBackupLoading() {
+    Box(modifier = Modifier.fillMaxSize()) {
+        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+    }
+}
+
+@Composable
+private fun RestoreNovaBackupError() {
+    val context = LocalContext.current
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+
+    LaunchedEffect(Unit) {
+        Toast.makeText(context, R.string.invalid_nova_backup_file, Toast.LENGTH_SHORT).show()
+        backDispatcher?.onBackPressed()
+    }
+}
+
+@Composable
+private fun CollectEvents(events: Flow<Event>) {
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        events.collect { event ->
+            when (event) {
+                is Event.RestoreSuccess -> {
+                    Toast.makeText(context, R.string.backup_restore_success, Toast.LENGTH_SHORT)
+                        .show()
+                }
+
+                is Event.RestoreError -> {
+                    Toast.makeText(context, R.string.backup_restore_error, Toast.LENGTH_SHORT)
+                        .show()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun restoreNovaBackupOpener(): () -> Unit {
+    val navController = LocalNavController.current
+
+    val request =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (it.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
+            val uri = it.data?.data ?: return@rememberLauncherForActivityResult
+
+            val base64Uri = Base64.getEncoder().encodeToString(uri.toString().toByteArray())
+            navController.navigate(RestoreNovaBackup(base64Uri))
+        }
+
+    return {
+        Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("*/*")
+            .let { request.launch(it) }
+    }
+}

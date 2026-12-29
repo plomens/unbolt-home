@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.4.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.4.1)" variant="all" version="9.4.1">
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 31 (current min is 26): `android.R.dimen#system_app_widget_background_radius`"
+        errorLine1="    val widgetRadius = dimensionResource(android.R.dimen.system_app_widget_background_radius)"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/widgetpicker/ui/components/WidgetPreview.kt"
+            line="89"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="NonObservableLocale"
+        message="Reading locale in a non-observable way in a composable function"
+        errorLine1="            Locale.getDefault(),"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/widgetpicker/ui/components/Strings.kt"
+            line="31"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_span_dimensions_accessible_format&quot; msgid=&quot;6976586776463259811&quot;>&quot;%1$d wide by %2$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rAU/strings.xml"
+            line="23"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_span_dimensions_accessible_format&quot; msgid=&quot;6976586776463259811&quot;>&quot;%1$d wide by %2$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rCA/strings.xml"
+            line="23"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_span_dimensions_accessible_format&quot; msgid=&quot;6976586776463259811&quot;>&quot;%1$d wide by %2$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rGB/strings.xml"
+            line="23"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_span_dimensions_accessible_format&quot; msgid=&quot;6976586776463259811&quot;>&quot;%1$d wide by %2$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rIN/strings.xml"
+            line="23"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_details_accessibility_label&quot; msgid=&quot;4525863892199168041&quot;>&quot;&lt;xliff:g id=&quot;WIDGET_NAME&quot;>%1$s&lt;/xliff:g> widget, %2$d wide by %3$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rAU/strings.xml"
+            line="24"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_details_accessibility_label&quot; msgid=&quot;4525863892199168041&quot;>&quot;&lt;xliff:g id=&quot;WIDGET_NAME&quot;>%1$s&lt;/xliff:g> widget, %2$d wide by %3$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rCA/strings.xml"
+            line="24"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_details_accessibility_label&quot; msgid=&quot;4525863892199168041&quot;>&quot;&lt;xliff:g id=&quot;WIDGET_NAME&quot;>%1$s&lt;/xliff:g> widget, %2$d wide by %3$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rGB/strings.xml"
+            line="24"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_details_accessibility_label&quot; msgid=&quot;4525863892199168041&quot;>&quot;&lt;xliff:g id=&quot;WIDGET_NAME&quot;>%1$s&lt;/xliff:g> widget, %2$d wide by %3$d high&quot;&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-en-rIN/strings.xml"
+            line="24"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_span_dimensions_accessible_format&quot;>%1$d wide by %2$d high&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/strings.xml"
+            line="31"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;wide&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;widget_details_accessibility_label&quot;>"
+        errorLine2="    ^">
+        <location
+            file="res/values/strings.xml"
+            line="33"
+            column="5"/>
+    </issue>
+
+</issues>

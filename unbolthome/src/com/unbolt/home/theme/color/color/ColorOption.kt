@@ -1,0 +1,103 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.theme.color
+
+import android.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.unbolt.home.ui.preferences.components.colorpreference.ColorPreferenceEntry
+import com.unbolt.home.ui.theme.getSystemAccent
+import com.unbolt.home.wallpaper.WallpaperManagerCompat
+import com.unbolt.home.launcher.R
+import com.unbolt.home.launcher.Utilities
+
+sealed class ColorOption {
+
+    abstract val isSupported: Boolean
+    abstract val colorPreferenceEntry: ColorPreferenceEntry<ColorOption>
+
+    object SystemAccent : ColorOption() {
+        override val isSupported = true
+
+        override val colorPreferenceEntry = ColorPreferenceEntry<ColorOption>(
+            this,
+            { stringResource(id = R.string.system) },
+            { context -> context.getSystemAccent(false) },
+            { context -> context.getSystemAccent(true) },
+        )
+
+        override fun toString() = "system_accent"
+    }
+
+    object WallpaperPrimary : ColorOption() {
+        override val isSupported = Utilities.ATLEAST_O_MR1
+
+        override val colorPreferenceEntry = ColorPreferenceEntry<ColorOption>(
+            this,
+            { stringResource(id = R.string.wallpaper) },
+            { context ->
+                val wallpaperManager = WallpaperManagerCompat.INSTANCE.get(context)
+                val primaryColor = wallpaperManager.wallpaperColors?.primaryColor
+                primaryColor ?: UnboltHomeBlue.color
+            },
+        )
+
+        override fun toString() = "wallpaper_primary"
+    }
+
+    class CustomColor(val color: Int) : ColorOption() {
+        override val isSupported = true
+
+        override val colorPreferenceEntry = ColorPreferenceEntry<ColorOption>(
+            this,
+            { stringResource(id = R.string.custom) },
+            { color },
+        )
+
+        constructor(color: Long) : this(color.toInt())
+
+        override fun equals(other: Any?) = other is CustomColor && other.color == color
+
+        override fun hashCode() = color
+
+        override fun toString() = "custom|#${String.format("%08x", color)}"
+    }
+
+    object Default : ColorOption() {
+        override val isSupported = false
+
+        override val colorPreferenceEntry = ColorPreferenceEntry<ColorOption>(
+            this,
+            { stringResource(id = R.string.managed_by_unbolthome) },
+            { 0 },
+        )
+
+        override fun toString() = "default"
+    }
+
+    companion object {
+        val UnboltHomeBlue = CustomColor(0xFF007FFF)
+
+        fun fromString(stringValue: String) = when (stringValue) {
+            "system_accent" -> SystemAccent
+            "wallpaper_primary" -> WallpaperPrimary
+            "default" -> Default
+            else -> instantiateCustomColor(stringValue)
+        }
+
+        private fun instantiateCustomColor(stringValue: String): ColorOption {
+            try {
+                if (stringValue.startsWith("custom")) {
+                    val color = Color.parseColor(stringValue.substring(7))
+                    return CustomColor(color)
+                }
+            } catch (_: IllegalArgumentException) {
+            }
+            return when {
+                Utilities.ATLEAST_S -> SystemAccent
+                Utilities.ATLEAST_O_MR1 -> WallpaperPrimary
+                else -> UnboltHomeBlue
+            }
+        }
+    }
+}

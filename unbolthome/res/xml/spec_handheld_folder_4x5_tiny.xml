@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folder specs for 240dp-class displays (Rabbit R1: 240x320 dp).
+     Small paddings and 48dp cells: a 2x3 folder page stays inside the workspace
+     area (8 + 12 + 4 + 2*48 = 120dp of ~136dp available in portrait). -->
+<folderSpecs xmlns:launcher="http://schemas.android.com/apk/res-auto">
+    <specs launcher:maxAspectRatio="@dimen/aspect_ratio_portrait">
+        <folderSpec
+            launcher:dimensionType="width"
+            launcher:maxAvailableSize="9999dp">
+            <startPadding launcher:fixedSize="8dp"/>
+            <endPadding launcher:fixedSize="8dp"/>
+            <gutter launcher:fixedSize="4dp"/>
+            <cellSize launcher:fixedSize="48dp"/>
+        </folderSpec>
+        <folderSpec
+            launcher:dimensionType="height"
+            launcher:maxAvailableSize="9999dp">
+            <startPadding launcher:fixedSize="8dp"/>
+            <endPadding launcher:fixedSize="12dp"/>
+            <gutter launcher:fixedSize="4dp"/>
+            <cellSize launcher:fixedSize="48dp"/>
+        </folderSpec>
+    </specs>
+    <specs launcher:maxAspectRatio="@dimen/aspect_ratio_landscape">
+        <folderSpec
+            launcher:dimensionType="width"
+            launcher:maxAvailableSize="9999dp">
+            <startPadding launcher:fixedSize="8dp"/>
+            <endPadding launcher:fixedSize="8dp"/>
+            <gutter launcher:fixedSize="4dp"/>
+            <cellSize launcher:fixedSize="48dp"/>
+        </folderSpec>
+        <folderSpec
+            launcher:dimensionType="height"
+            launcher:maxAvailableSize="9999dp">
+            <startPadding launcher:fixedSize="8dp"/>
+            <endPadding launcher:fixedSize="8dp"/>
+            <gutter launcher:fixedSize="4dp"/>
+            <cellSize launcher:fixedSize="48dp"/>
+        </folderSpec>
+    </specs>
+</folderSpecs>

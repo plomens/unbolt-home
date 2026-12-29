@@ -1,0 +1,47 @@
+appId: com.unbolt.home
+name: Drawer and search results
+---
+# New in 0.21.38. Asserts "Search apps" rather than the ALL APPS header, which
+# depends on the drawer layout, and swipes from the lower third so it does not
+# fight the system gesture bar on a real device.
+- launchApp: com.unbolt.home
+- runFlow:
+    when:
+      visible: "Close"
+    commands:
+      - tapOn: "Close"
+- runFlow:
+    when:
+      visible: "Start on Home"
+    commands:
+      - tapOn: "Start on Home"
+- pressKey: Home
+- swipe:
+    start: 50%,80%
+    end: 50%,30%
+    duration: 350
+# The drawer lists installed apps; assert a couple present on both devices.
+# On the test handset the drawer opens at the last position and holds
+# hundreds of apps, so "Phone" is off-screen until the list is scrolled: the
+# assertion is a scroll-until-visible, not a fixed first-screen check (2026-12-07).
+# "Camera" is present on every handset we ship to; the dialer label is
+# localised/renamed, so the flow no longer pins on the word "Phone".
+- scrollUntilVisible:
+    element:
+      text: "Camera"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Camera"
+# Tapping an entry must launch that app: "Camera" is unambiguous here (the
+# search field is not focused yet), and once it opens the drawer surface is gone.
+- tapOn: "Camera"
+- assertNotVisible: "Search apps"
+- pressKey: Back
+# Then the drawer's own search: typing a name filters to it.
+- swipe:
+    start: 50%,80%
+    end: 50%,30%
+    duration: 350
+- tapOn: "Search apps"
+- inputText: "Settings"
+- assertVisible: "Settings"

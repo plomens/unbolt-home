@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2016, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+**
+** Modifications copyright 2021, Lawnchair
+*/
+-->
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+    The manifest defines the common entries that should be present in any derivative of Launcher3.
+    The components should generally not require any changes.
+
+    Rest of the components are defined in AndroidManifest.xml which is merged with this manifest
+    at compile time. Note that the components defined in AndroidManifest.xml are also required,
+    with some minor changed based on the derivative app.
+    -->
+
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
+    <uses-permission android:name="android.permission.BIND_APPWIDGET" />
+    <!-- Legacy media access only: API 33+ uses READ_MEDIA_* below. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+    
+    <!-- for rotating surface by arbitrary degree -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.ROTATE_SURFACE_FLINGER" />
+    <uses-permission android:name="android.permission.WAKEUP_SURFACE_FLINGER" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+    Permissions required for read/write access to the workspace data. These permission name
+    should not conflict with that defined in other apps, as such an app should embed its package
+    name in the permissions. eq com.mypackage.permission.READ_SETTINGS
+    -->
+    <permission
+        android:name="${applicationId}.permission.READ_SETTINGS"
+        android:protectionLevel="signature"
+        android:label="@string/permlab_read_settings"
+        android:description="@string/permdesc_read_settings"/>
+    <permission
+        android:name="${applicationId}.permission.WRITE_SETTINGS"
+        android:protectionLevel="signature"
+        android:label="@string/permlab_write_settings"
+        android:description="@string/permdesc_write_settings"/>
+    <permission
+        android:name="${applicationId}.permission.GRID_CONTROL"
+        android:knownCerts="@array/grid_control_known_signers"
+        android:protectionLevel="signature|knownSigner"/>
+
+    <uses-permission android:name="${applicationId}.permission.READ_SETTINGS" />
+    <uses-permission android:name="${applicationId}.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="${applicationId}.permission.GRID_CONTROL" />
+
+    <application
+        android:backupAgent="com.unbolt.home.launcher.LauncherBackupAgent"
+        android:name="com.unbolt.home.UnboltHomeApp"
+        android:fullBackupOnly="true"
+        android:backupInForeground="true"
+        android:fullBackupContent="@xml/backupscheme"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_launcher_home"
+        android:label="@string/unbolt_app_label"
+        android:largeHeap="@bool/config_largeHeap"
+        android:restoreAnyVersion="true"
+        android:supportsRtl="true"
+        tools:replace="android:label">
+
+        <!-- Design packs handed over by Hub's shelf or a file manager. The import activity
+             validates the archive before it reaches Home's preferences. -->
+        <activity
+            android:name="com.unbolt.home.design.PackImportActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/zip" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+                <data android:scheme="file" android:mimeType="application/zip" />
+            </intent-filter>
+        </activity>
+
+        <!-- Intent received when a session is committed. System broadcast; must stay
+             exported, it is delivered by the package manager. -->
+        <receiver
+            android:name="com.unbolt.home.launcher.SessionCommitReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.content.pm.action.SESSION_COMMITTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Intent received used to initialize a restored widget. System broadcast. -->
+        <receiver android:name="com.unbolt.home.launcher.AppWidgetsRestoredReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_HOST_RESTORED"/>
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name="com.unbolt.home.SuiteEventReceiver"
+            android:exported="true"
+            android:permission="com.polyqon.app.permission.THEME">
+            <intent-filter>
+                <action android:name="com.polyqon.app.action.THEME_CHANGED" />
+                <action android:name="com.polyqon.app.action.PACK_APPLIED" />
+                <action android:name="com.polyqon.app.action.PACK_REMOVED" />
+                <action android:name="com.polyqon.app.action.THEME_RESET" />
+                <action android:name="com.unbolt.unpaq.action.PACK_INSTALLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Bound by the system with BIND_NOTIFICATION_LISTENER_SERVICE after the user
+             grants notification access; the permission is the gate, not the export flag. -->
+        <service
+            android:name="com.unbolt.home.launcher.notification.NotificationListener"
+            android:label="@string/notification_dots_service_title"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <meta-data android:name="android.nfc.disable_beam_default"
+                       android:value="true" />
+
+        <!-- Launched implicitly by the system's pin-shortcut / pin-widget flow
+             (ACTION_CONFIRM_PIN_SHORTCUT / CONFIRM_PIN_APPWIDGET). -->
+        <activity android:name="com.unbolt.home.launcher.dragndrop.AddItemActivity"
+            android:theme="@style/AddItemActivityTheme"
+            android:excludeFromRecents="true"
+            android:autoRemoveFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />
+                <action android:name="android.content.pm.action.CONFIRM_PIN_APPWIDGET" />
+            </intent-filter>
+        </activity>
+
+        <!--
+        The settings provider contains Home's data, like the workspace favorites. The permissions
+        should be changed to what is defined above. The authorities should also be changed to
+        represent the package name. Exported only behind the signatureOrSystem READ/WRITE
+        permissions declared at the top of this file.
+        -->
+        <provider
+            android:name="com.unbolt.home.launcher.LauncherProvider"
+            android:authorities="${applicationId}.settings"
+            android:exported="true"
+            android:writePermission="${applicationId}.permission.WRITE_SETTINGS"
+            android:readPermission="${applicationId}.permission.READ_SETTINGS" />
+
+        <!--
+          The content provider for exposing various launcher grid options.
+          The caller should hold one of the following permissions:
+             - android.permission.BIND_WALLPAPER
+             - ${applicationId}.permission.GRID_CONTROL
+          The check is enforced inside the provider (see
+          LauncherCustomizationProvider#checkPermission); it is exported so a theme or
+          wallpaper app holding one of those permissions can read the grid.
+        -->
+        <provider
+            android:name="com.unbolt.home.launcher.graphics.LauncherCustomizationProvider"
+            android:authorities="${applicationId}.grid_control"
+            android:exported="true" />
+
+        <!-- Test-only provider: disabled in every shipped build, and gated by
+             WRITE_SECURE_SETTINGS so only adb/root can reach it. -->
+        <provider
+            android:name="com.unbolt.home.launcher.testing.TestInformationProvider"
+            android:authorities="${applicationId}.TestInfo"
+            android:readPermission="android.permission.WRITE_SECURE_SETTINGS"
+            android:writePermission="android.permission.WRITE_SECURE_SETTINGS"
+            android:exported="true"
+            android:enabled="false" />
+
+        <!--
+        Launcher activity for secondary display
+        -->
+        <activity
+            android:name="com.unbolt.home.launcher.secondarydisplay.SecondaryDisplayLauncher"
+            android:theme="@style/AppTheme"
+            android:launchMode="singleTop"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.SECONDARY_HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Disable eager initialization of Jetpack libraries. See bug 197780098. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="remove" />
+
+        <property
+            android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
+            android:value="true" />
+    </application>
+</manifest>

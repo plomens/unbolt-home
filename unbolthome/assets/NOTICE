@@ -1,0 +1,23 @@
+Unbolt Home
+===========
+
+Unbolt Home is an unofficial, modified fork of Lawnchair 16 (which is itself
+based on AOSP Launcher3). It is not affiliated with, endorsed by, or supported
+by the Lawnchair project, the Android Open Source Project, Google, or Samsung.
+
+Upstream:
+  Lawnchair 16-dev — https://github.com/LawnchairLauncher/lawnchair
+  Copyright 2024, Lawnchair and contributors — Apache-2.0
+  AOSP Launcher3 — Copyright 2005-2024, The Android Open Source Project — Apache-2.0
+
+Fork modifications:
+  Copyright 2021-2026, Unbolt Home — GPL-3.0-or-later
+
+The combined work is distributed under GPL-3.0-or-later (see COPYING).
+Files that originate upstream remain available under Apache-2.0 (see
+LICENSE.txt); GPL-3.0-or-later is compatible with those notices. The full
+Corresponding Source for each release is published at:
+  https://codeberg.org/getbacktoyahroots/unbolt-home
+
+Bundled third-party components keep their own licences; see
+assets/licenses.json in the APK and the Codeberg tree.

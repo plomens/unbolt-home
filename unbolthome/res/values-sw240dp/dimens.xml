@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026, Unbolt Inc.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!--
+  Compact scale for the smallest supported screen class: 480x640 px @ 320 dpi
+  = 240x320 dp (Rabbit R1). Every value here is restored to its default in
+  values-sw320dp/dimens.xml, so phones and tablets from 320 dp upwards keep
+  the standard design. Icon sizes and label sizes for the workspace and the
+  app drawer live in device_profiles.xml (Compact 240 display options).
+
+  Scale table (element: default -> compact):
+    workspace/hotseat icon      65 dp -> 42 dp   (device profile)
+    workspace/hotseat label     13 sp -> 11 sp   (device profile)
+    drawer icon                 66 dp -> 38 dp   (device profile)
+    drawer label                14 sp -> 11 sp   (device profile)
+    search input text           16 sp -> 14 sp
+    hotseat search height       64 dp -> 48 dp
+    folder footer               56 dp -> 44 dp
+    widget picker app icon      24 dp -> 20 dp
+-->
+<resources>
+    <!-- Hotseat search -->
+    <dimen name="qsb_widget_height">48dp</dimen>
+    <dimen name="qsb_icon_width">44dp</dimen>
+
+    <!-- Drawer / search -->
+    <dimen name="all_apps_search_text_size">14sp</dimen>
+    <dimen name="all_apps_icon_drawable_padding">4dp</dimen>
+
+    <!-- Folder -->
+    <dimen name="folder_footer_height_default">44dp</dimen>
+    <dimen name="folder_top_padding_default">12dp</dimen>
+    <dimen name="folder_arrow_icon_length">16dp</dimen>
+    <dimen name="folder_cell_x_padding">5dp</dimen>
+    <dimen name="folder_cell_y_padding">4dp</dimen>
+
+    <!-- Widget picker -->
+    <dimen name="widget_cell_app_icon_size">20dp</dimen>
+    <dimen name="widget_picker_header_app_title_font_size">14sp</dimen>
+    <dimen name="widget_picker_header_app_subtitle_font_size">12sp</dimen>
+
+    <!-- Smartspace -->
+    <dimen name="enhanced_smartspace_title_size">14sp</dimen>
+    <dimen name="enhanced_smartspace_subtitle_size">12sp</dimen>
+    <dimen name="enhanced_smartspace_icon_size">16dp</dimen>
+</resources>

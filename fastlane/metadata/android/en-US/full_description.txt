@@ -1,0 +1,5 @@
+Unbolt Home is a free, open-source home screen based on Launcher3 from AOSP. It adds One UI-style home screen presets, dock and page-indicator controls, icon and label sizing, icon pack support, a customizable search pill, Material You theming, At a Glance with Smartspacer support, and a PolyQon bridge that follows the active PolyQon palette.
+
+It is an unofficial fork of Lawnchair 16 and is not affiliated with Lawnchair, Google or Samsung. It works without root; optional QuickSwitch recents integration requires root.
+
+No analytics, ads or accounts are included. Unbolt Home is free software under GPL-3.0-or-later; upstream Apache-2.0 notices are kept in the source tree.

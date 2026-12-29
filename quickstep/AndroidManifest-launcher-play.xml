@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2019, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+**
+** Modifications copyright 2021, Lawnchair
+*/
+-->
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.SYSTEM_APPLICATION_OVERLAY" tools:node="remove" />
+
+    <uses-sdk android:targetSdkVersion="33" android:minSdkVersion="26"
+        tools:overrideLibrary="com.kieronquinn.app.smartspacer.sdk.client"/>
+    
+    <!--
+    Manifest entries specific to Launcher3. This is merged with AndroidManifest-common.xml.
+    Refer comments around specific entries on how to extend individual components.
+    -->
+
+    <application
+        android:name="com.unbolt.home.UnboltHomeApp"
+        android:backupAgent="com.unbolt.home.launcher.LauncherBackupAgent"
+        android:fullBackupOnly="true"
+        android:fullBackupContent="@xml/backupscheme"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_launcher_home"
+        android:label="@string/unbolt_app_label"
+        android:theme="@style/AppTheme"
+        android:largeHeap="@bool/config_largeHeap"
+        android:restoreAnyVersion="true"
+        android:supportsRtl="true" >
+
+        <!--
+        Main launcher activity. When extending only change the name, and keep all the
+        attributes and intent filters the same.
+
+        `android:exported="true"` is mandatory and must stay: the system starts this
+        activity to resolve the HOME intent (and the launcher entry). The HOME and
+        LAUNCHER roles are declared as two separate filters on purpose, so the HOME
+        filter carries exactly MAIN + HOME + DEFAULT and the launcher entry carries
+        exactly MAIN + LAUNCHER; a merged filter makes the icon appear for both roles
+        and is how the activity gets picked as a HOME candidate even when the user
+        intended an app shortcut.
+        -->
+        <!-- App icon: Default. Exactly one alias is enabled (AppIconSwitcher). -->
+        <activity-alias
+            android:name="${applicationId}.IconDefault"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_home"
+            android:label="@string/unbolt_app_label"
+            android:roundIcon="@drawable/ic_launcher_home"
+            android:targetActivity="com.unbolt.home.UnboltHomeLauncher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER_APP" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- App icon: Violet. Exactly one alias is enabled (AppIconSwitcher). -->
+        <activity-alias
+            android:name="${applicationId}.IconViolet"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_home_violet"
+            android:label="@string/unbolt_app_label"
+            android:roundIcon="@mipmap/ic_launcher_home_violet"
+            android:targetActivity="com.unbolt.home.UnboltHomeLauncher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER_APP" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- App icon: Green. Exactly one alias is enabled (AppIconSwitcher). -->
+        <activity-alias
+            android:name="${applicationId}.IconGreen"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_home_green"
+            android:label="@string/unbolt_app_label"
+            android:roundIcon="@mipmap/ic_launcher_home_green"
+            android:targetActivity="com.unbolt.home.UnboltHomeLauncher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER_APP" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- App icon: Dark. Exactly one alias is enabled (AppIconSwitcher). -->
+        <activity-alias
+            android:name="${applicationId}.IconDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_home_dark"
+            android:label="@string/unbolt_app_label"
+            android:roundIcon="@mipmap/ic_launcher_home_dark"
+            android:targetActivity="com.unbolt.home.UnboltHomeLauncher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER_APP" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name="com.unbolt.home.UnboltHomeLauncher"
+            android:launchMode="singleTask"
+            android:clearTaskOnLaunch="true"
+            android:stateNotNeeded="true"
+            android:windowSoftInputMode="adjustPan"
+            android:screenOrientation="unspecified"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:resizeableActivity="true"
+            android:resumeWhilePausing="true"
+            android:taskAffinity=""
+            android:exported="true"
+            android:enabled="true">
+            <!-- HOME role: the system resolves this to pick the default launcher. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.MONKEY" />
+            </intent-filter>
+            <!-- The launcher entry lives on the activity-aliases below, so the
+                 icon can be switched without touching the HOME role. -->
+            <!-- Work-profile and all-apps jumps sent by the system UI. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_WORK_APPS" />
+                <action android:name="android.intent.action.ALL_APPS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.unbolt.home.launcher.grid.control"
+                android:value="${applicationId}.grid_control" />
+        </activity>
+
+    </application>
+</manifest>

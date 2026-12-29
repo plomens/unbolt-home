@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026, Unbolt Inc.
+    Licensed under the GPL-3.0-or-later.
+-->
+<resources>
+    <!--
+        Small screens (Rabbit R1: 240x320dp). The gesture tutorial's feedback
+        title is a headline, not a hero: at 22sp/28sp the whole step (title,
+        subtitle, action) stays on screen and the Done button is reachable
+        without scrolling. The default is 28sp/34sp.
+    -->
+    <dimen name="gesture_tutorial_feedback_title_text_size">22sp</dimen>
+    <dimen name="gesture_tutorial_feedback_title_line_height">28sp</dimen>
+
+    <!--
+        The mock hotseat is a spread_inside chain of four 60dp icons plus 26dp
+        side padding: 292dp, wider than the R1's 240dp. 40dp keeps the chain
+        inside the screen.
+    -->
+    <dimen name="gesture_tutorial_hotseat_icon_size">40dp</dimen>
+
+    <!--
+        The mock conversation top bar is drawn with fixed margins tuned for a
+        ~400dp wide phone. At 240dp the stock 34dp + 211dp leaves a negative
+        width, so the bar disappears. These keep it visible.
+    -->
+    <dimen name="gesture_tutorial_top_bar_margin_start">16dp</dimen>
+    <dimen name="gesture_tutorial_top_bar_margin_end">140dp</dimen>
+</resources>

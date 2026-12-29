@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:window="http://schemas.android.com/apk/res-auto">
+    <!-- Unbolt Home settings use a single Compose activity, so there are no
+         launcher-owned split pairs to auto-split any more. The file is kept so
+         RuleController always has a valid rules document to parse. -->
+</resources>

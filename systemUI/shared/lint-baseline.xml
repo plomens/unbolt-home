@@ -1,0 +1,961 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.4.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.4.1)" variant="all" version="9.4.1">
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="            pw.println(String.format(&quot;  plugin map (%d):&quot;, mPluginMap.size()));"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/plugins/PluginManagerImpl.java"
+            line="230"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="        pw.println(String.format("
+        errorLine2="                   ^">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="594"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="        pw.println(String.format(&quot;%s\tmBehavior=%d&quot;, prefix, mBehavior));"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="603"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 31 (current min is 26): `android.app.WallpaperColors#HINT_SUPPORTS_DARK_TEXT`"
+        errorLine1="                (colors?.colorHints?.and(WallpaperColors.HINT_SUPPORTS_DARK_TEXT)) !="
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="265"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 31 (current min is 26): `android.app.WallpaperColors#HINT_SUPPORTS_DARK_TEXT`"
+        errorLine1="                    WallpaperColors.HINT_SUPPORTS_DARK_TEXT"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="266"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.view.accessibility.AccessibilityManager#FLAG_CONTENT_CONTROLS`"
+        errorLine1="                AccessibilityManager.FLAG_CONTENT_CONTROLS);"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="687"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.os.RemoteException#rethrowFromSystemServer`"
+        errorLine1="            throw e.rethrowFromSystemServer();"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/ActivityManagerWrapper.java"
+            line="84"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.os.RemoteException#rethrowFromSystemServer`"
+        errorLine1="            throw e.rethrowFromSystemServer();"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/ActivityManagerWrapper.java"
+            line="237"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.app.ActivityManager#isRunningInUserTestHarness`"
+        errorLine1="                || ActivityManager.isRunningInUserTestHarness();"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/ActivityManagerWrapper.java"
+            line="323"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.Bitmap#getHardwareBuffer`"
+        errorLine1="                mBuffer != null ? mBuffer.getHardwareBuffer() : null, mRect);"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/view/AppTransitionAnimationSpecCompat.java"
+            line="39"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.RenderNode()`"
+        errorLine1="        val renderNode = RenderNode(&quot;DoubleShadowNode&quot;)"
+        errorLine2="                         ~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="58"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.RenderNode#setPosition`"
+        errorLine1="        renderNode.setPosition(0, 0, mCanvasSize, mCanvasSize)"
+        errorLine2="                   ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="59"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.RenderEffect#createBlendModeEffect`"
+        errorLine1="        val blend = RenderEffect.createBlendModeEffect(ambientShadow, keyShadow, BlendMode.DST_ATOP)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="75"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.graphics.BlendMode#DST_ATOP`"
+        errorLine1="        val blend = RenderEffect.createBlendModeEffect(ambientShadow, keyShadow, BlendMode.DST_ATOP)"
+        errorLine2="                                                                                 ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="75"
+            column="82"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.RenderNode#setRenderEffect`"
+        errorLine1="        renderNode.setRenderEffect(blend)"
+        errorLine2="                   ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="76"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.RenderEffect#createColorFilterEffect`"
+        errorLine1="        return RenderEffect.createColorFilterEffect("
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="86"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.RenderEffect#createOffsetEffect`"
+        errorLine1="            RenderEffect.createOffsetEffect("
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="88"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.RenderEffect#createBlurEffect`"
+        errorLine1="                RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP)"
+        errorLine2="                             ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="91"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.RenderNode#hasDisplayList`"
+        errorLine1="            if (!mDoubleShadowNode.hasDisplayList()) {"
+        errorLine2="                                   ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="98"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.RenderNode#beginRecording`"
+        errorLine1="                val recordingCanvas = mDoubleShadowNode.beginRecording()"
+        errorLine2="                                                        ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="101"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Implicit cast from `RecordingCanvas` to `Canvas` requires API level 29 (current min is 26)"
+        errorLine1="                mIconDrawable.draw(recordingCanvas)"
+        errorLine2="                                   ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="102"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.RenderNode#endRecording`"
+        errorLine1="                mDoubleShadowNode.endRecording()"
+        errorLine2="                                  ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="103"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.Canvas#drawRenderNode`"
+        errorLine1="            canvas.drawRenderNode(mDoubleShadowNode)"
+        errorLine2="                   ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt"
+            line="105"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#readBoolean`"
+        errorLine1="        default = parcel.readBoolean(),"
+        errorLine2="                         ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/Flag.kt"
+            line="87"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#readBoolean`"
+        errorLine1="        teamfood = parcel.readBoolean(),"
+        errorLine2="                          ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/Flag.kt"
+            line="88"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#readBoolean`"
+        errorLine1="        overridden = parcel.readBoolean()"
+        errorLine2="                            ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/Flag.kt"
+            line="89"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#writeBoolean`"
+        errorLine1="        parcel.writeBoolean(default)"
+        errorLine2="               ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/Flag.kt"
+            line="96"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#writeBoolean`"
+        errorLine1="        parcel.writeBoolean(teamfood)"
+        errorLine2="               ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/Flag.kt"
+            line="97"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#writeBoolean`"
+        errorLine1="        parcel.writeBoolean(overridden)"
+        errorLine2="               ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/Flag.kt"
+            line="98"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 33 (current min is 26): `android.os.Bundle#getParcelableArrayList`"
+        errorLine1="                            extras?.getParcelableArrayList("
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/flags/FlagManager.kt"
+            line="78"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.view.WindowManager.LayoutParams#setFitInsetsTypes`"
+        errorLine1="        lp.setFitInsetsTypes(/* types */ 0);"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/FloatingRotationButton.java"
+            line="311"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.view.InputDevice#isExternal`"
+        errorLine1="    get() = isAnyStylusSource &amp;&amp; !isExternal"
+        errorLine2="                                  ~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/hardware/InputDevice.kt"
+            line="26"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.view.InputDevice#isExternal`"
+        errorLine1="    get() = isAnyStylusSource &amp;&amp; isExternal"
+        errorLine2="                                 ~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/hardware/InputDevice.kt"
+            line="30"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Class requires API level 29 (current min is 26): `android.graphics.RecordingCanvas`"
+        errorLine1="            drawHardware((RecordingCanvas) canvas);"
+        errorLine2="                          ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/navigationbar/KeyButtonRipple.java"
+            line="186"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Trace#isEnabled`"
+        errorLine1="        if (Trace.isEnabled()) {"
+        errorLine2="                  ~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/navigationbar/KeyButtonRipple.java"
+            line="325"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Trace#isEnabled`"
+        errorLine1="            if (Trace.isEnabled()) {"
+        errorLine2="                      ~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/navigationbar/KeyButtonRipple.java"
+            line="544"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Trace#isEnabled`"
+        errorLine1="            if (Trace.isEnabled()) {"
+        errorLine2="                      ~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/navigationbar/KeyButtonRipple.java"
+            line="551"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Trace#isEnabled`"
+        errorLine1="            if (Trace.isEnabled()) {"
+        errorLine2="                      ~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/navigationbar/KeyButtonRipple.java"
+            line="558"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.content.Context#getDisplay`"
+        errorLine1="        context.display?.rotation?.let { rotationListener.onRotationChanged(it) }"
+        errorLine2="                ~~~~~~~">
+        <location
+            file="src/com/android/systemui/unfold/util/NaturalRotationUnfoldProgressProvider.kt"
+            line="42"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.Rect#inset`"
+        errorLine1="        mTmpDestinationRect.inset(insets);"
+        errorLine2="                            ~~~~~">
+        <location
+            file="src/com/android/systemui/shared/pip/PipSurfaceTransactionHelper.java"
+            line="87"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.graphics.Rect#inset`"
+        errorLine1="        mTmpDestinationRect.inset(insets);"
+        errorLine2="                            ~~~~~">
+        <location
+            file="src/com/android/systemui/shared/pip/PipSurfaceTransactionHelper.java"
+            line="128"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `new android.view.SurfaceControl.Transaction`"
+        errorLine1="        final SurfaceControl.Transaction tx = new SurfaceControl.Transaction();"
+        errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/pip/PipSurfaceTransactionHelper.java"
+            line="177"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `new android.util.ArraySet`"
+        errorLine1="        mPluginActions = new ArraySet&lt;>(mSharedPrefs.getStringSet(PLUGIN_ACTIONS, null));"
+        errorLine2="                         ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/plugins/PluginPrefs.java"
+            line="41"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `new android.util.ArraySet`"
+        errorLine1="        return new ArraySet&lt;>(mPluginActions);"
+        errorLine2="               ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/plugins/PluginPrefs.java"
+            line="45"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 28 (current min is 26): `android.graphics.Bitmap#createBitmap`"
+        errorLine1="        return Bitmap.createBitmap(picture);"
+        errorLine2="                      ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/view/RecentsTransition.java"
+            line="83"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 27 (current min is 26): `android.app.WallpaperManager#addOnColorsChangedListener`"
+        errorLine1="        wallpaperManager?.addOnColorsChangedListener("
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="156"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 27 (current min is 26): `android.app.WallpaperManager#getWallpaperColors`"
+        errorLine1="                    wallpaperManager?.getWallpaperColors("
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="165"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 27 (current min is 26): `android.app.WallpaperManager#removeOnColorsChangedListener`"
+        errorLine1="        wallpaperManager?.removeOnColorsChangedListener(this)"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="176"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.content.Context#getDisplay`"
+        errorLine1="        sampledView?.context?.display?.getSize(displaySize)"
+        errorLine2="                              ~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="258"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 31 (current min is 26): `android.app.WallpaperColors#getColorHints`"
+        errorLine1="                (colors?.colorHints?.and(WallpaperColors.HINT_SUPPORTS_DARK_TEXT)) !="
+        errorLine2="                         ~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/regionsampling/RegionSampler.kt"
+            line="265"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 28 (current min is 26): `android.content.Context#getMainExecutor`"
+        errorLine1="        mBgExecutor = context.getMainExecutor();"
+        errorLine2="                              ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="198"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.content.Context#getDisplay`"
+        errorLine1="        if (mContext.getDisplay().getDisplayId() != DEFAULT_DISPLAY) {"
+        errorLine2="                     ~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="235"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 28 (current min is 26): `android.content.Context#getMainExecutor`"
+        errorLine1="            mContext.getMainExecutor().execute(() -> updateDockedState(intent));"
+        errorLine2="                     ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="271"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.view.accessibility.AccessibilityManager#getRecommendedTimeoutMillis`"
+        errorLine1="        return mAccessibilityManager.getRecommendedTimeoutMillis("
+        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/rotation/RotationButtonController.java"
+            line="685"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#readBoolean`"
+        errorLine1="        this.visibleOnScreen = parcel.readBoolean()"
+        errorLine2="                                      ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/smartspace/SmartspaceState.kt"
+            line="36"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#writeBoolean`"
+        errorLine1="        dest.writeBoolean(visibleOnScreen)"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/smartspace/SmartspaceState.kt"
+            line="42"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.view.SurfaceControlViewHost#release`"
+        errorLine1="            mSurfaceControlViewHost.release();"
+        errorLine2="                                    ~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/SurfaceViewRequestReceiver.java"
+            line="61"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 35 (current min is 26): `new android.window.InputTransferToken`"
+        errorLine1="                    new InputTransferToken(hostToken), &quot;SurfaceViewRequestReceiver&quot;);"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/SurfaceViewRequestReceiver.java"
+            line="75"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 37 (current min is 26): `android.view.SurfaceControlViewHost#setView`"
+        errorLine1="            mSurfaceControlViewHost.setView(view, layoutParams);"
+        errorLine2="                                    ~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/SurfaceViewRequestReceiver.java"
+            line="94"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.view.SurfaceView#getHostToken`"
+        errorLine1="        bundle.putBinder(KEY_HOST_TOKEN, surfaceView.getHostToken());"
+        errorLine2="                                                     ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/SurfaceViewRequestUtils.java"
+            line="34"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.view.SurfaceView#getSurfaceControl`"
+        errorLine1="        bundle.putParcelable(KEY_SURFACE_CONTROL, surfaceView.getSurfaceControl());"
+        errorLine2="                                                              ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/SurfaceViewRequestUtils.java"
+            line="35"
+            column="63"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#origActivity`"
+        errorLine1="            ComponentName sourceComponent = t.origActivity != null"
+        errorLine2="                                            ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="102"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#origActivity`"
+        errorLine1="                    ? t.origActivity"
+        errorLine2="                      ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="104"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#taskId`"
+        errorLine1="            this.id = t.taskId;"
+        errorLine2="                      ~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="107"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#baseIntent`"
+        errorLine1="            this.baseIntent = t.baseIntent;"
+        errorLine2="                              ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="109"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#baseActivity`"
+        errorLine1="            this.baseActivity = t.baseActivity;"
+        errorLine2="                                ~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="114"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#numActivities`"
+        errorLine1="            this.numActivities = t.numActivities;"
+        errorLine2="                                 ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="115"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#writeBoolean`"
+        errorLine1="            parcel.writeBoolean(isTopActivityNoDisplay);"
+        errorLine2="                   ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="223"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#writeBoolean`"
+        errorLine1="            parcel.writeBoolean(isActivityStackTransparent);"
+        errorLine2="                   ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="224"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#readBoolean`"
+        errorLine1="            boolean isTopActivityNoDisplay = parcel.readBoolean();"
+        errorLine2="                                                    ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="237"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.os.Parcel#readBoolean`"
+        errorLine1="            boolean isActivityStackTransparent = parcel.readBoolean();"
+        errorLine2="                                                        ~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="238"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#taskDescription`"
+        errorLine1="        ActivityManager.TaskDescription td = taskInfo.taskDescription;"
+        errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="302"
+            column="46"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 33 (current min is 26): `android.app.ActivityManager.TaskDescription#getBackgroundColor`"
+        errorLine1="                td != null ? td.getBackgroundColor() : 0, isDockable , isLocked, td,"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="312"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#topActivity`"
+        errorLine1="                taskInfo.topActivity);"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/Task.java"
+            line="313"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Field requires API level 29 (current min is 26): `android.app.TaskInfo#taskId`"
+        errorLine1="        onTaskMovedToFront(taskInfo.taskId);"
+        errorLine2="                           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/system/TaskStackChangeListener.java"
+            line="77"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.graphics.Bitmap#wrapHardwareBuffer`"
+        errorLine1="                    thumbnail = Bitmap.wrapHardwareBuffer(buffer, snapshot.colorSpace)"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/ThumbnailData.kt"
+            line="52"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.view.WindowManager#getCurrentWindowMetrics`"
+        errorLine1="        final Rect bounds = windowManager.getCurrentWindowMetrics().getBounds();"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/utilities/Utilities.java"
+            line="161"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 30 (current min is 26): `android.view.WindowMetrics#getBounds`"
+        errorLine1="        final Rect bounds = windowManager.getCurrentWindowMetrics().getBounds();"
+        errorLine2="                                                                    ~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/utilities/Utilities.java"
+            line="161"
+            column="69"/>
+    </issue>
+
+    <issue
+        id="QueryPermissionsNeeded"
+        message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details"
+        errorLine1="        List&lt;ResolveInfo> result = mPm.queryIntentServices(intent, 0);"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/plugins/PluginActionManager.java"
+            line="262"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        final int icon = Resources.getSystem().getIdentifier("
+        errorLine2="                                               ~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/plugins/PluginActionManager.java"
+            line="333"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="        final int color = Resources.getSystem().getIdentifier("
+        errorLine2="                                                ~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/plugins/PluginActionManager.java"
+            line="335"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.Q)` instead of `@TargetApi` to propagate the requirement to users of `RegionSamplingHelper`"
+        errorLine1="@TargetApi(Build.VERSION_CODES.Q)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/navigationbar/RegionSamplingHelper.java"
+            line="39"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.R)` instead of `@TargetApi` to propagate the requirement to callers of `isLargeScreen`"
+        errorLine1="    @TargetApi(Build.VERSION_CODES.R)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/utilities/Utilities.java"
+            line="154"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `ContextCompat.getDrawable()`"
+        errorLine1="                Drawable d = context.getDrawable(gradientResourceId);"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/statusbar/phone/BarTransitions.java"
+            line="210"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `ContextCompat.getDrawable()`"
+        errorLine1="            mAnimatedDrawable = (AnimatedVectorDrawable) mKeyButtonView.getContext()"
+        errorLine2="                                                         ^">
+        <location
+            file="src/com/android/systemui/shared/rotation/FloatingRotationButton.java"
+            line="225"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Canvas.withClip` instead?"
+        errorLine1="        canvas.save()"
+        errorLine2="        ~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/shadow/DoubleShadowTextHelper.kt"
+            line="46"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX function `createBitmap` instead?"
+        errorLine1="                ?: Bitmap.createBitmap(snapshot.taskSize.x, snapshot.taskSize.y, ARGB_8888).apply {"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/systemui/shared/recents/model/ThumbnailData.kt"
+            line="66"
+            column="20"/>
+    </issue>
+
+</issues>

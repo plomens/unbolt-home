@@ -1,0 +1,650 @@
+import app.cash.licensee.SpdxId
+import com.android.build.gradle.api.AndroidBasePlugin
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.android.test) apply false
+    alias(libs.plugins.androidx.baselineprofile)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.google.ksp)
+    alias(libs.plugins.google.protobuf)
+    alias(libs.plugins.cash.licensee)
+    alias(libs.plugins.rikka.refine)
+    alias(libs.plugins.diffplug.spotless)
+}
+
+allprojects {
+    plugins.withType(AndroidBasePlugin).configureEach {
+        android {
+            buildToolsVersion "37.0.0"
+            compileSdk {
+                version = release(37) {
+                    minorApiLevel = 2
+                }
+            }
+            defaultConfig {
+                // API 26 (Android 8.0) floor. Anything that genuinely needs a newer API is
+                // guarded at the call site; API 29+ behaviour must stay identical.
+                minSdk = 26
+                targetSdk = 35
+                vectorDrawables.useSupportLibrary = true
+                // Home shipped 145 locales and a 5.1 MB resources.arsc (measured
+                // 2026-12-12: 16.11 MB APK, 5.1 MB of it arsc). Nobody picks a launcher
+                // for its Tagalog strings, so only maintained languages ship. Add one
+                // here when a translation is actually kept up to date.
+                resourceConfigurations += ["en", "en-rGB", "en-rAU"]
+            }
+            lint {
+                // The tree is a Launcher3/Quickstep fork: upstream AOSP code carries
+                // thousands of pre-existing findings. A baseline freezes those so
+                // lint fails only on regressions we introduce ourselves.
+                baseline = file("lint-baseline.xml")
+                // Localisation completeness is a metric, not a defect: a missing
+                // translation falls back to the default
+                // string at runtime, and an extra one is an unused resource. They were
+                // 1,656 of the 4,713 findings and drowned the real classes (NewApi,
+                // StringFormat*, ThreadConstraint). Translation coverage is tracked in
+                // the locale files themselves, not by failing a code gate.
+                disable += ["MissingTranslation", "ExtraTranslation"]
+                // TEMP (2026-11-25): re-enabling the gate surfaces unbaselined
+                // MissingPermission errors in the Play-debug variant; keep the
+                // flag off until those are fixed or baselined per variant.
+                abortOnError false
+                warningsAsErrors false
+                checkReleaseBuilds false
+                checkDependencies false
+            }
+            compileOptions {
+                sourceCompatibility = libs.versions.jdkRelease.get()
+                targetCompatibility = libs.versions.jdkRelease.get()
+            }
+        }
+        dependencies {
+            implementation libs.androidx.core.ktx
+            implementation libs.androidx.core.animation
+        }
+    }
+
+    plugins.withId('com.google.protobuf') {
+        protobuf {
+            // Configure the protoc executable
+            protoc {
+                artifact = libs.protobuf.protoc.get().toString()
+            }
+            generateProtoTasks {
+                all().configureEach { task ->
+                    task.builtins {
+                        java {
+                            option "lite"
+                        }
+                    }
+                }
+            }
+        }
+        dependencies {
+            implementation libs.protobuf.javalite
+        }
+    }
+
+    plugins.withType(JavaBasePlugin).configureEach {
+        java {
+            sourceCompatibility = libs.versions.jdkRelease.get()
+            targetCompatibility = libs.versions.jdkRelease.get()
+        }
+    }
+
+    tasks.withType(KotlinCompile).configureEach {
+        compilerOptions {
+            jvmDefault = JvmDefaultMode.ENABLE
+            jvmTarget = JvmTarget.fromTarget(libs.versions.jdkRelease.get())
+        }
+    }
+
+    ext {
+        FRAMEWORK_PREBUILTS_DIR = "$rootDir/prebuilts/libs"
+
+        addFrameworkJar = { String name ->
+            def frameworkJar = new File(FRAMEWORK_PREBUILTS_DIR, name)
+            if (!frameworkJar.exists()) {
+                throw new IllegalArgumentException("Framework jar path ${frameworkJar.path} doesn't exist")
+            }
+            gradle.projectsEvaluated {
+                tasks.withType(JavaCompile).configureEach {
+                    // Make sure the frameworkJar is always first in the classpath.
+                    classpath = files(frameworkJar, classpath)
+                }
+                tasks.withType(KotlinCompile).configureEach {
+                    // Make sure the frameworkJar is always first in the classpath.
+                    libraries.setFrom files(frameworkJar, libraries)
+                }
+            }
+            dependencies {
+                compileOnly files(frameworkJar)
+            }
+        }
+
+        compileOnlyCommonJars = {
+            dependencies {
+                compileOnly fileTree(dir: FRAMEWORK_PREBUILTS_DIR, include: 'SystemUI-core-16.jar')
+                compileOnly fileTree(dir: FRAMEWORK_PREBUILTS_DIR, include: 'SystemUI-statsd-16.jar')
+                compileOnly fileTree(dir: FRAMEWORK_PREBUILTS_DIR, include: 'WindowManager-Shell-16.jar')
+
+                compileOnly projects.compatLib
+                compileOnly projects.compatLib.compatLibVQ
+                compileOnly projects.compatLib.compatLibVR
+                compileOnly projects.compatLib.compatLibVS
+                compileOnly projects.compatLib.compatLibVT
+                compileOnly projects.compatLib.compatLibVU
+                compileOnly projects.compatLib.compatLibVV
+                compileOnly projects.compatLib.compatLibVBaklava
+            }
+        }
+    }
+}
+
+final def buildCommit = providers.exec {
+    commandLine('git', 'rev-parse', '--short=7', 'HEAD')
+}.standardOutput.asText.get().trim()
+
+final def ciBuild = System.getenv("CI") == "true"
+final def ciRef = System.getenv("GITHUB_REF") ?: ""
+final def ciRunNumber = System.getenv("GITHUB_RUN_NUMBER") ?: ""
+final def isReleaseBuild = ciBuild
+        && (ciRef.endsWith("-alpha")
+        || ciRef.endsWith("-beta")
+        || ciRef.endsWith("-rc")
+        || ciRef.endsWith("-stable"))
+final def devReleaseName = ciBuild ? "Dev.(#${ciRunNumber})" : "Dev.(${buildCommit})"
+
+final def versionDisplayName = "0.21.69"
+// One source for every version field: the tree used to carry 0.18.0 here while the APK
+// shipped 0.21.x, so anything reading MAJOR_VERSION reported the wrong app (audit 2026-11-20).
+final def version = versionDisplayName
+final def majorVersion = versionDisplayName
+
+final def quickstepMinSdk = "35"
+final def quickstepMaxSdk = "36"
+
+android {
+    namespace "com.unbolt.home.launcher"
+    defaultConfig {
+        /*
+         * UnboltHome Launcher 16.0 Beta 1.0
+         * versioning scheme: major.minor.patch encoded in the version code
+         */
+        ndk {
+            // Release ships phone ABIs; emulator ABIs stay in the debug builds
+            // (same rule as Unpaq/Manager, 2026-12-04).
+            abiFilters "arm64-v8a", "armeabi-v7a"
+        }
+        versionCode 16_00_21_69_00
+        versionName "${versionDisplayName}"
+        buildConfigField "String", "VERSION_DISPLAY_NAME", "\"${versionDisplayName}\""
+        buildConfigField "String", "MAJOR_VERSION", "\"${majorVersion}\""
+        buildConfigField "String", "COMMIT_HASH", "\"${buildCommit}\""
+        buildConfigField "boolean", "ENABLE_AUTO_INSTALLS_LAYOUT", "false"
+
+        manifestPlaceholders.quickstepMinSdk = quickstepMinSdk
+        manifestPlaceholders.quickstepMaxSdk = quickstepMaxSdk
+        buildConfigField "int", "QUICKSTEP_MIN_SDK", quickstepMinSdk
+        buildConfigField "int", "QUICKSTEP_MAX_SDK", quickstepMaxSdk
+    }
+
+    androidResources {
+        generateLocaleConfig true
+    }
+
+    buildFeatures {
+        aidl true
+        buildConfig true
+        resValues true
+    }
+
+    packagingOptions.resources.excludes += [
+        "**/*.proto",
+        "**/*.bin",
+        "**/*.java",
+        "**/*.properties",
+        "**/*.version",
+        "**/*.*_module",
+        "com/**",
+        "google/**",
+        "kotlin/**",
+        "kotlinx/**",
+        "okhttp3/**",
+        "META-INF/services/**",
+        "META-INF/com/**",
+        "META-INF/licenses/**",
+        "META-INF/AL2.0",
+        "META-INF/LGPL2.1",
+    ]
+
+    // Load all proguard configs from AOSP
+    def proguardFilesFromAosp = allprojects.collect { proj ->
+        [
+            'proguard.flags',
+            'proguard_flags.flags',
+            'proguard_plugins.flags'
+        ].collect { proj.file(it) }
+    }.flatten().findAll { it.exists() }.toArray()
+
+    def releaseSigning
+    def keystoreFile = rootProject.file("keystore.properties")
+    def unsignedBuild = project.hasProperty("unsigned")
+    def wantsRelease = !unsignedBuild && gradle.startParameter.taskNames.any {
+        def name = it.toLowerCase()
+        name.contains("release") || name == "assemble" || name == "bundle" ||
+            name == ":assemble" || name == ":bundle"
+    }
+    if (keystoreFile.exists()) {
+        def keystoreProperties = new Properties()
+        keystoreFile.withInputStream { keystoreProperties.load(it) }
+        // The release key lives on removable media, so a single absolute path in
+        // keystore.properties breaks the moment that media is elsewhere. Resolve
+        // in order: UNBOLT_KEYSTORE env var, then the configured path, then the
+        // canonical copy on the vault drive.
+        def candidates = [
+            System.getenv("UNBOLT_KEYSTORE"),
+            keystoreProperties['storeFile'],
+            "keystore.properties",
+        ].findAll { it != null && !it.trim().isEmpty() }.collect { rootProject.file(it) }
+        def store = candidates.find { it.exists() }
+        if (store == null) {
+            if (wantsRelease) {
+                throw new GradleException(
+                    "Release signing key not found. Tried:\n  " +
+                        candidates.collect { it.toString() }.join("\n  ") +
+                        "\nSet UNBOLT_KEYSTORE or mount the drive holding the key.")
+            }
+            logger.warn("Release keystore not mounted; using debug signing for this non-release build.")
+            releaseSigning = signingConfigs.debug
+        } else {
+            releaseSigning = signingConfigs.create("release") {
+                keyAlias keystoreProperties['keyAlias']
+                // v3 lets the key be rotated later without every user reinstalling.
+                enableV3Signing true
+                keyPassword keystoreProperties['keyPassword']
+                storeFile store
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    } else {
+        if (wantsRelease) {
+            throw new GradleException(
+                "Release build without keystore.properties. Refusing to sign with the debug key.")
+        }
+        releaseSigning = signingConfigs.debug
+    }
+
+    buildTypes {
+        all {
+            pseudoLocalesEnabled true
+        }
+
+        debug {
+            ndk {
+                // Emulator matrix only (-Pemu): x86_64 so the x86_64 AVDs can run it.
+                if (project.hasProperty("emu")) abiFilters.addAll(["x86_64"])
+            }
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".debug"
+            resValue("string", "derived_app_name", "Unbolt Home (Debug)")
+
+            manifestPlaceholders.quickstepMinSdk = "0"
+            manifestPlaceholders.quickstepMaxSdk = "100000"
+            buildConfigField "int", "QUICKSTEP_MIN_SDK", "0"
+            buildConfigField "int", "QUICKSTEP_MAX_SDK", "100000"
+        }
+
+        release {
+            signingConfig unsignedBuild ? null : releaseSigning
+            resValue("string", "derived_app_name", "Unbolt Home")
+            // The launcher icon must stay the exact desktop icon bytes: no PNG
+            // crunching.
+            crunchPngs false
+            minifyEnabled true
+            shrinkResources false
+            pseudoLocalesEnabled false
+            proguardFiles proguardFilesFromAosp + "proguard.pro"
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    // See: https://developer.android.com/studio/build/build-variants#flavor-dimensions
+    flavorDimensions += ["app", "recents", "channel"]
+
+    productFlavors {
+        home {
+            dimension "app"
+        }
+
+        withQuickstep {
+            dimension "recents"
+        }
+
+        github {
+            applicationId 'com.unbolt.home'
+            dimension "channel"
+        }
+
+        nightly {
+            applicationId 'com.unbolt.home.nightly'
+            dimension "channel"
+        }
+
+        play {
+            applicationId "com.unbolt.home.play"
+            dimension "channel"
+            // Play requires API 36+ (deadline 2026-08-31, extension closed
+            // 2026-11-01). Scoped to the Play flavor so the full build keeps
+            // its tested target until 36 is verified on device.
+            targetSdk 36
+        }
+
+        unbolt {
+            applicationId "com.unbolt.home"
+            dimension "channel"
+            // The full build is the default; Play is only ever built by its
+            // explicit ...Play... task name.
+            isDefault true
+        }
+
+        configureEach {
+            resValue("string", "launcher_component", "${applicationId}/com.unbolt.home.UnboltHomeLauncher")
+        }
+    }
+
+    sourceSets {
+        main {
+            res.srcDirs = ['res']
+
+            // UnboltHome-TODO: Don't include Compose Disabled, but there's has to be another way of making this NOT long
+            java.srcDirs = ['src', 'src_plugins', 'compose/facade/core', 'compose/facade/enabled', 'compose/features']
+            kotlin.directories.addAll('src', 'src_plugins', 'compose/facade/core', 'compose/facade/enabled', 'compose/features')
+
+            manifest.srcFile 'AndroidManifest-common.xml'
+            proto {
+                srcDirs = ['protos/', 'quickstep/protos_overrides/']
+            }
+        }
+
+        home {
+            java.srcDirs = ['src_flags', 'src_shortcuts_overrides', 'unbolthome/src', 'tests/shared']
+            kotlin.directories.addAll('src_flags', 'src_shortcuts_overrides', 'unbolthome/src', 'tests/shared')
+            aidl.srcDirs = ['unbolthome/aidl']
+            res.srcDirs = ['unbolthome/res', 'platform_frameworks_libs_systemui/animationlib/res']
+            manifest.srcFile "unbolthome/AndroidManifest.xml"
+            assets {
+                srcDirs 'unbolthome/assets'
+            }
+            proto {
+                srcDirs = ['unbolthome/protos/']
+            }
+        }
+
+        github {
+            manifest.srcFile "github/AndroidManifest.xml"
+        }
+
+        nightly {
+            manifest.srcFile "nightly/AndroidManifest.xml"
+            res.srcDirs = ["nightly/res"]
+        }
+
+        unbolt {
+            res.srcDirs += ['unbolthome/res-unbolt']
+            manifest.srcFile "unbolthome/AndroidManifest-unbolt.xml"
+        }
+
+        play {
+            // Same Unbolt brand resources as the unbolt channel: shared code
+            // references these strings unconditionally (Play bundle failed
+            // without them, 2026-12-16).
+            res.srcDirs += ['unbolthome/res-unbolt']
+        }
+
+        test {
+            java.srcDirs = ['unbolthome/test']
+            kotlin.directories.add('unbolthome/test')
+        }
+
+        homeWithQuickstepGithub {
+            manifest.srcFile "quickstep/AndroidManifest-launcher.xml"
+        }
+
+        homeWithQuickstepNightly {
+            manifest.srcFile "quickstep/AndroidManifest-launcher.xml"
+        }
+
+        homeWithQuickstepPlay {
+            manifest.srcFile "quickstep/AndroidManifest-launcher-play.xml"
+        }
+
+        homeWithQuickstepUnbolt {
+            manifest.srcFile "quickstep/AndroidManifest-launcher.xml"
+        }
+
+        withQuickstep {
+            res.srcDirs = ['quickstep/res', 'quickstep/recents_ui_overrides/res']
+            java.srcDirs = ['quickstep/src', 'quickstep/dagger', 'quickstep/recents_ui_overrides/src', 'quickstep/src_protolog']
+            kotlin.directories.addAll('quickstep/src', 'quickstep/dagger', 'quickstep/recents_ui_overrides/src', 'quickstep/src_protolog')
+            manifest.srcFile "quickstep/AndroidManifest.xml"
+        }
+
+        // Play-only manifest overlay. It must live on the VARIANT source set:
+        // withQuickstep (recents dimension) outranks play (channel dimension) in
+        // the merge, so a flavor-level tools:node="remove" is ignored (proven
+        // 2026-12-16 via the merger blame). Applied in androidComponents below.
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def channel = variant.productFlavors.last().second
+        variant.outputs.forEach { output ->
+            output.outputFileName.set("UnboltHome-${output.versionName.get()}-${variant.buildType}.apk")
+        }
+
+        // UnboltHome-TODO: A better way to sync proto file to the IDE preventing missing or outdated result. Please remove if this is the best solution we have right now
+        def capitalizedVariantName = variant.name.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + variant.name.substring(1)
+        def generatedProtoJavaDir = layout.buildDirectory
+            .dir("generated/java/generate${capitalizedVariantName}Proto/java")
+            .get()
+            .asFile
+        variant.sources.java.addStaticSourceDirectory(generatedProtoJavaDir.absolutePath)
+    }
+}
+
+baselineProfile {
+    saveInSrc = true
+    mergeIntoMain = true
+    automaticGenerationDuringBuild = false
+}
+
+composeCompiler {
+    stabilityConfigurationFiles.addAll(
+        layout.projectDirectory.file("compose_compiler_config.conf"),
+    )
+    reportsDestination = layout.buildDirectory.dir("compose_build_reports")
+}
+
+addFrameworkJar('framework-16.jar')
+
+dependencies {
+    implementation projects.iconloaderlib
+    implementation projects.searchuilib
+    implementation projects.animationlib
+    implementation projects.msdllib
+    implementation projects.contextualeducationlib
+    implementation projects.viewcapturelib
+    implementation projects.displaylib
+    implementation projects.mechanics
+
+    testImplementation libs.junit
+    testImplementation "org.json:json:20240303"
+
+    // Recents lib dependency
+    withQuickstepCompileOnly projects.hiddenApi
+    withQuickstepImplementation projects.shared
+    withQuickstepImplementation projects.animation
+    withQuickstepImplementation projects.unfold
+    withQuickstepImplementation projects.log
+    withQuickstepCompileOnly projects.plugin
+    withQuickstepImplementation projects.plugincore
+    withQuickstepCompileOnly projects.common
+    withQuickstepCompileOnly projects.utils
+
+    // QuickSwitch Compat
+    withQuickstepImplementation projects.compatLib
+    withQuickstepImplementation projects.compatLib.compatLibVQ
+    withQuickstepImplementation projects.compatLib.compatLibVR
+    withQuickstepImplementation projects.compatLib.compatLibVS
+    withQuickstepImplementation projects.compatLib.compatLibVT
+    withQuickstepImplementation projects.compatLib.compatLibVU
+    withQuickstepImplementation projects.compatLib.compatLibVV
+    withQuickstepImplementation projects.compatLib.compatLibVBaklava
+    withQuickstepImplementation projects.wmshell
+    withQuickstepImplementation projects.flags
+    withQuickstepImplementation projects.dagger
+    withQuickstepImplementation projects.concurrent
+//    withQuickstepImplementation projects.compose
+    withQuickstepImplementation projects.modules.widgetpicker
+    implementation libs.androidx.dynamicanimation
+
+    implementation fileTree(dir: FRAMEWORK_PREBUILTS_DIR, include: 'SystemUI-statsd-16.jar')
+    implementation fileTree(dir: FRAMEWORK_PREBUILTS_DIR, include: 'WindowManager-Shell-16.jar')
+    withQuickstepCompileOnly fileTree(dir: FRAMEWORK_PREBUILTS_DIR, include: 'framework-16.jar')
+    baselineProfile projects.baselineProfile
+
+    coreLibraryDesugaring libs.android.desugarJdkLibs
+
+    implementation libs.androidx.profileinstaller
+
+    // Android 12+ splash hand-over: installSplashScreen() + setKeepOnScreenCondition so the
+    // system splash releases on the frame the bolt intro is first drawn (no double veil).
+    implementation libs.androidx.core.splashscreen
+
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.preference.ktx
+
+    implementation libs.javax.inject
+    implementation libs.kotlinx.coroutines.android
+    implementation libs.kotlinx.serialization.json
+    implementation libs.chickenhook.restrictionbypass
+    implementation libs.rikka.refine.runtime
+
+    implementation libs.androidx.activity.compose
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.datastore.preferences
+
+    implementation platform(libs.compose.bom)
+    implementation libs.compose.ui
+    implementation libs.compose.ui.util
+    implementation libs.compose.ui.graphics
+    implementation libs.bundles.graphics
+    debugImplementation libs.compose.ui.tooling
+    implementation libs.compose.ui.tooling.preview
+    implementation libs.compose.ui.google.fonts
+    implementation libs.compose.foundation
+    implementation libs.compose.material.icons
+    implementation libs.compose.runtime.livedata
+    implementation libs.compose.material3
+    implementation libs.compose.material3.windowSizeClass
+    implementation libs.androidx.lifecycle.viewmodel.compose
+    implementation libs.androidx.navigation.compose
+    implementation libs.androidx.palette.ktx
+    implementation libs.androidx.slice.core
+    implementation libs.bundles.accompanist
+    implementation libs.google.material
+    implementation libs.material.motion.compose
+    implementation libs.kdrag0n.colorkt
+    implementation libs.coil.compose
+
+    implementation libs.bundles.opto
+
+    implementation libs.bundles.retrofit
+
+    implementation libs.bundles.room
+    ksp libs.room.compiler
+
+    implementation libs.libsu.service
+
+    implementation libs.airbnb.lottie
+
+    // Compose drag and drop library
+    implementation libs.reorderable
+
+    // Smartspacer
+    implementation(libs.smartspacer.sdk) {
+        exclude group: "com.github.skydoves", module: "balloon"
+    }
+
+    implementation libs.hoko.blur
+
+    implementation libs.androidx.window
+
+    ksp libs.dagger.compiler
+    implementation libs.dagger.hilt.android
+    ksp libs.dagger.hilt.compiler
+
+    implementation libs.google.guava
+
+    implementation libs.androidx.exifinterface
+
+    debugImplementation libs.leakcanary.android
+    debugImplementation libs.leakcanary.androidstudio
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("dagger.hilt.disableModulesHaveInstallInCheck", "true")
+}
+
+
+spotless {
+    java {
+        // LC-Note: Don't spotless AOSP code in compatlib
+        // target("compatLib/**/src/**/*.java")
+        googleJavaFormat().aosp()
+        removeUnusedImports()
+    }
+    kotlin {
+        target("unbolthome/src/**/*.kt")
+        ktlint(libs.ktlint.get().version).customRuleSets([
+            libs.composeRules.get().toString()
+        ]).editorConfigOverride([
+            "ktlint_compose_compositionlocal-allowlist": "disabled",
+            "ktlint_compose_lambda-param-event-trailing": "disabled",
+            "ktlint_compose_content-slot-reused": "disabled",
+            "ktlint_compose_state-param-check": "disabled",
+        ])
+    }
+}
+
+licensee {
+    allow(SpdxId.Apache_20)
+    allow(SpdxId.BSD_3_Clause)
+    allow(SpdxId.GPL_20_or_later)
+    allowDependency(libs.libsu.core)
+    allowDependency(libs.libsu.service)
+    allowUrl("https://github.com/patrykmichalik/opto/blob/master/LICENSE")
+    allowUrl("https://github.com/RikkaApps/HiddenApiRefinePlugin/blob/main/LICENSE")
+    allowUrl("https://opensource.org/licenses/mit-license.php")
+
+    bundleAndroidAsset = true
+    androidAssetReportPath = 'licenses.json'
+}

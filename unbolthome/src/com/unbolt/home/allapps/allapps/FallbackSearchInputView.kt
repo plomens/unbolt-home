@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.allapps
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.util.AttributeSet
+import android.view.Gravity
+import androidx.core.graphics.ColorUtils
+import com.unbolt.home.theme.color.tokens.ColorTokens
+import com.unbolt.home.util.EditTextExtensions.setCursorColor
+import com.unbolt.home.util.EditTextExtensions.setTextSelectHandleColor
+import com.unbolt.home.launcher.ExtendedEditText
+import com.unbolt.home.launcher.allapps.ActivityAllAppsContainerView
+
+class FallbackSearchInputView(context: Context, attrs: AttributeSet?) : ExtendedEditText(context, attrs) {
+
+    private var appsView: ActivityAllAppsContainerView<*>? = null
+    var isResetting = false
+        private set
+
+    init {
+        val accentColor = ColorTokens.ColorAccent.resolveColor(context)
+        setCursorColor(accentColor)
+        setTextSelectHandleColor(accentColor)
+        highlightColor = ColorUtils.setAlphaComponent(accentColor, 82)
+    }
+
+    override fun reset() {
+        isResetting = true
+        try {
+            super.reset()
+        } finally {
+            isResetting = false
+        }
+    }
+
+    fun initialize(appsView: ActivityAllAppsContainerView<*>?) {
+        this.appsView = appsView
+    }
+
+    override fun hideKeyboard() {
+        super.hideKeyboard()
+        // Prefer the active apps list over appsView itself. appsView has
+        // focusable=false and its search container is focusedByDefault, so
+        // requestFocus() on appsView would re-focus the search field (e.g. when
+        // switching Personal/Work tabs triggers resetSearch).
+        val appsView = this.appsView
+        val activeList = appsView?.activeRecyclerView
+        if (activeList != null) {
+            activeList.requestFocus()
+        } else {
+            appsView?.requestFocus()
+        }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (layoutDirection == LAYOUT_DIRECTION_RTL) {
+            @SuppressLint("RtlHardcoded")
+            gravity = Gravity.RIGHT or Gravity.CENTER
+        }
+    }
+}

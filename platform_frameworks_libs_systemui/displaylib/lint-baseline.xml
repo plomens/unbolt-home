@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.4.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.4.1)" variant="all" version="9.4.1">
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 36 (current min is 26): `android.hardware.display.DisplayManager#EVENT_TYPE_DISPLAY_ADDED`"
+        errorLine1="                    EVENT_TYPE_DISPLAY_ADDED or"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/app/displaylib/DisplayRepository.kt"
+            line="156"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 36 (current min is 26): `android.hardware.display.DisplayManager#EVENT_TYPE_DISPLAY_CHANGED`"
+        errorLine1="                        EVENT_TYPE_DISPLAY_CHANGED or"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/app/displaylib/DisplayRepository.kt"
+            line="157"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 36 (current min is 26): `android.hardware.display.DisplayManager#EVENT_TYPE_DISPLAY_REMOVED`"
+        errorLine1="                        EVENT_TYPE_DISPLAY_REMOVED,"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/app/displaylib/DisplayRepository.kt"
+            line="158"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 36 (current min is 26): `android.hardware.display.DisplayManager#registerDisplayListener`"
+        errorLine1="                displayManager.registerDisplayListener("
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/app/displaylib/DisplayRepository.kt"
+            line="153"
+            column="32"/>
+    </issue>
+
+</issues>

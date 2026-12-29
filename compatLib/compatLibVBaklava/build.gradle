@@ -1,0 +1,13 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.unbolt.home.compatlib.sixteen'
+}
+
+addFrameworkJar('framework-16.jar')
+
+dependencies {
+    api projects.compatLib.compatLibVV
+}

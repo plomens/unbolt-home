@@ -1,0 +1,42 @@
+appId: com.unbolt.home
+name: Long-press menu and app-pair creation
+---
+# Rewritten for 0.21.38 and made device-agnostic: it no longer assumes an app
+# called "Calendar" exists, which is true on the emulator but not on a real
+# phone. Any two installed apps prove the flow.
+- launchApp: com.unbolt.home
+- runFlow:
+    when:
+      visible: "Close"
+    commands:
+      - tapOn: "Close"
+- runFlow:
+    when:
+      visible: "Start on Home"
+    commands:
+      - tapOn: "Start on Home"
+- pressKey: Home
+- longPressOn:
+    point: "20%,40%"
+- assertVisible: "Wallpapers"
+- assertVisible: "Widgets"
+- assertVisible: "Create an app pair"
+- tapOn: "Create an app pair"
+- assertVisible: "Pick two apps for the pair"
+# Device-agnostic: the picker is a scrollable grid of app tiles. Tap the first
+# two visible tiles (index avoids hardcoded app names that differ per device).
+- tapOn:
+    id: "android:id/text1"
+    index: 0
+- tapOn:
+    id: "android:id/text1"
+    index: 1
+- assertVisible: "Pick exactly two apps — 2 of 2 selected."
+# The dialog's action row must be reachable; before 0.21.38 the uncapped list
+# pushed it off-screen and creating a pair was impossible.
+- assertVisible: "CREATE SHORTCUT"
+- tapOn: "CREATE SHORTCUT"
+- assertVisible: "ADD TO HOME SCREEN"
+- tapOn: "ADD TO HOME SCREEN"
+# After the pair is placed the dialog closes; assert we are back on the launcher.
+- assertNotVisible: "Pick two apps for the pair"

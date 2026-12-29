@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright 2026, Unbolt Inc.
+-->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- roof -->
+    <path
+        android:fillColor="#F2E9DC"
+        android:pathData="M54,24 L86,52 L77,52 L54,33 L31,52 L22,52 Z" />
+    <!-- house body, open in the middle for the bolt -->
+    <path
+        android:fillColor="#F2E9DC"
+        android:pathData="M34,49 L34,82 L74,82 L74,49 L66,49 L66,74 L42,74 L42,49 Z" />
+    <!-- bolt -->
+    <path
+        android:fillColor="#54D96B"
+        android:pathData="M57,42 L46,62 L55,62 L50,78 L67,55 L57,55 Z" />
+</vector>

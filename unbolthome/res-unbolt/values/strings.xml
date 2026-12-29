@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Copyright 2026, Unbolt Inc.
+-->
+
+<resources>
+
+    <string name="managed_by_unbolthome">Managed by Unbolt Home</string>
+    <string name="accessibility_service_description">To perform certain actions when you use a gesture, such as locking your phone, Unbolt Home requires accessibility access.\n\nUnbolt Home doesn\'t watch your actions, though all accessibility services require this privilege. Unbolt Home discards any event sent by the system.\n\nTo lock your phone or open the Recents screen, Unbolt Home uses the performGlobalAction accessibility service.</string>
+    <string name="debug_restart_launcher">Restart Unbolt Home</string>
+    <string name="prediction_mode_unbolthome" translatable="false">Unbolt Home</string>
+    <string name="set_default_launcher_tip">Unbolt Home isn\'t set as your home screen yet. Tap here, then tap \"Default apps\" → \"Home app\" and pick Unbolt Home.</string>
+    <string name="onboarding_open_settings_title">Set up Unbolt Home</string>
+    <string name="onboarding_major_upgrade_title">Meet the new Unbolt Home</string>
+    <string name="onboarding_welcome">Welcome to Unbolt Home!</string>
+    <string name="smartspace_widget_toggle_description">At a Glance can be added to the home screen with the Unbolt Home widget</string>
+    <string name="smartspace_mode_unbolthome" translatable="false">Unbolt Home</string>
+    <string name="dt2s_admin_hint">To put the device to sleep, set Unbolt Home as a device admin app. Tap \"Open settings\", then tap \"Activate this device admin app.\"</string>
+    <string name="generic_a11y_hint">To %1$s, turn on the Unbolt Home accessibility service. Tap \"Open settings\", choose \"Unbolt Home\" and turn on \"Use Unbolt Home.\"</string>
+    <string name="generic_a11y_disclaimer">Unbolt Home uses Accessibility\'s `performGlobalAction` method to perform this action. This is a sensitive permission that allows monitoring other apps. However, Unbolt Home is not configured for that functionality and receives no events.</string>
+    <string name="unbolthome_bug_report">Unbolt Home bug report</string>
+    <string name="hotseat_mode_unbolthome" translatable="false">Unbolt Home</string>
+    <string name="unfolded_grid_description">Unbolt Home pairs two pages together to fill the larger display</string>
+    <string name="search_provider_sponsored_description">%1$s and Unbolt Home have a revenue share agreement.\n\nSearching with %1$s helps support Unbolt Home.</string>
+    <string name="quickswitch_ignored_warning">These settings will be ignored because Unbolt Home isn\'t set as the Recents screen provider</string>
+
+    <!-- Drawer tabs (named groups across the top of the app drawer) -->
+
+    <!-- Six-section settings dashboard -->
+    <string name="navigation_action_end">End</string>
+</resources>

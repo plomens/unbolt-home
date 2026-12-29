@@ -1,0 +1,60 @@
+# F-Droid metadata draft - Unbolt Home 0.21.69 (versionCode 1600216900)
+# Tag v0.21.69 on codeberg getbacktoyahroots/unbolt-home.
+Categories:
+  - System
+License: GPL-3.0-or-later
+AuthorName: Unbolt
+AuthorEmail: contact@getyahrootback.com
+AuthorWebSite: https://www.getyahrootback.com
+WebSite: https://www.getyahrootback.com/
+SourceCode: https://codeberg.org/getbacktoyahroots/unbolt-home
+IssueTracker: https://codeberg.org/getbacktoyahroots/unbolt-home/issues
+Changelog: https://codeberg.org/getbacktoyahroots/unbolt-home/releases
+
+AutoName: Unbolt Home
+
+RepoType: git
+Repo: https://codeberg.org/getbacktoyahroots/unbolt-home.git
+
+Builds:
+  - versionName: '0.21.69'
+    versionCode: 1600216900
+    commit: v0.21.69
+    subdir: .
+    gradle:
+      - home
+      - withQuickstep
+      - unbolt
+    scanignore: prebuilts/libs
+    gradleprops: unsigned
+    output: build/outputs/apk/homeWithQuickstepUnbolt/release/UnboltHome-$$VERSION$$-release.apk
+
+Binaries: https://www.getyahrootback.com/downloads/UnboltHome-%v-release.apk
+AllowedAPKSigningKeys:
+  - a8b70790893db34e0088d623d533ee97cda141733c5323d22bb5f2908359ce88
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: '0.21.69'
+CurrentVersionCode: 1600216900
+ArchivePolicy: 3
+
+MaintainerNotes: |
+  Fork of Lawnchair 16 (AOSP Launcher3): fresh application ID com.unbolt.home, distinct
+  name and icon, upstream Apache-2.0 notices kept in LICENSE.txt/NOTICE.
+  Prebuilt jars in prebuilts/libs are unmodified AOSP build outputs (provenance in
+  prebuilts/libs/README.md), Apache-2.0; scanignore justified by that README.
+  No Google Play Services, Firebase, Crashlytics, analytics or advertising SDKs.
+  Permissions are the Launcher3/Lawnchair set (launcher role, widgets, icon packs, search,
+  optional Smartspacer bridge); no tracking. Works without root.
+  gradleprops: unsigned passes -Punsigned so the release APK is produced unsigned.
+  Signing: keep the family certificate (CN=PolyQon SHA-256
+  a8b70790893db34e0088d623d533ee97cda141733c5323d22bb5f2908359ce88); AllowedAPKSigningKeys
+  pins it. Reproducible build VERIFIED 2026-12-29: two clean `-Punsigned` builds from tag
+  v0.21.69 are byte-identical (unsigned sha256
+  ad298ae29608c4d2ee181d6ebb3edebb225a745025c2835a936b73f6ec7dc860, 15,718,049 bytes).
+  The website 0.21.69 release APK was rebuilt from this tag (email string in
+  AdvancedPreferences.kt sanitised), signed with the family key
+  (v2+v3, sha256 d92c0b11e049534cbbf1af52e486263b47499e385e4684b2d0592f5522069d6e,
+  15,723,701 bytes) and verified with apksigcopier compare --unsigned PASS. Binaries enabled.
+  fdroid lint passes; fdroiddata MR not filed yet.

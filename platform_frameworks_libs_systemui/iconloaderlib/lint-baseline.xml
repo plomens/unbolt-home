@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.4.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.4.1)" variant="all" version="9.4.1">
+
+    <issue
+        id="SuspiciousImport"
+        message="Don&apos;t include `android.R` here; use a fully qualified name for each usage instead"
+        errorLine1="import android.R"
+        errorLine2="~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/FastBitmapDrawable.kt"
+            line="18"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="AnnotateVersionCheck"
+        message="This field should be annotated with `ChecksSdkIntAtLeast(api=Build.VERSION_CODES.P)`"
+        errorLine1="    boolean USE_HARDWARE_BITMAP = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/BitmapRenderer.java"
+            line="33"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.content.res.Resources#ID_NULL`"
+        errorLine1="        @DrawableRes int mSourceDrawableId = Resources.ID_NULL;"
+        errorLine2="                                             ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/unbolt/home/icons/CustomAdaptiveIconDrawable.java"
+            line="861"
+            column="46"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.content.res.Resources#ID_NULL`"
+        errorLine1="            return ID_NULL;"
+        errorLine2="                   ~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="267"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.content.res.Resources#ID_NULL`"
+        errorLine1="        final int arrayId = metadata.getInt(key, ID_NULL);"
+        errorLine2="                                                 ~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="270"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.content.res.Resources#ID_NULL`"
+        errorLine1="            return ID_NULL;"
+        errorLine2="                   ~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="272"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.content.res.Resources#ID_NULL`"
+        errorLine1="            return resources.obtainTypedArray(arrayId).getResourceId(getDay(), ID_NULL);"
+        errorLine2="                                                                               ~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="275"
+            column="80"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 26): `android.content.res.Resources#ID_NULL`"
+        errorLine1="            return ID_NULL;"
+        errorLine2="                   ~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="280"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of Gradle than 9.8.2 is available: 9.9.2"
+        errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-9.8.2-bin.zip"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/wrapper/gradle-wrapper.properties"
+            line="4"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.application than 9.4.1 is available: 9.5.2"
+        errorLine1="agp = &quot;9.4.1&quot;"
+        errorLine2="      ~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="4"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.library than 9.4.1 is available: 9.5.2"
+        errorLine1="agp = &quot;9.4.1&quot;"
+        errorLine2="      ~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="4"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.test than 9.4.1 is available: 9.5.2"
+        errorLine1="agp = &quot;9.4.1&quot;"
+        errorLine2="      ~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="4"
+            column="7"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-common than 2.11.0 is available: 2.11.1"
+        errorLine1="androidx-lifecycle = &quot;2.11.0&quot;"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="7"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.11.0 is available: 2.11.1"
+        errorLine1="androidx-lifecycle = &quot;2.11.0&quot;"
+        errorLine2="                     ~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="7"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.test.uiautomator:uiautomator than 2.4.0 is available: 2.4.1"
+        errorLine1="androidx-uiautomator = &quot;androidx.test.uiautomator:uiautomator:2.4.0&quot;"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="66"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose:compose-bom than 2026.09.00 is available: 2026.11.01"
+        errorLine1="compose-bom = &quot;androidx.compose:compose-bom:2026.09.00&quot;"
+        errorLine2="              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="70"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.material3:material3 than 1.5.0-rc01 is available: 1.5.0"
+        errorLine1="compose-material3 = &quot;androidx.compose.material3:material3:1.5.0-rc01&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="77"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of com.android.tools.studio.leakcanary:leakcanary than 1.0.0 is available: 1.1.0"
+        errorLine1="leakcanary-androidstudio = &quot;com.android.tools.studio.leakcanary:leakcanary:1.0.0&quot;"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="137"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.google.guava:guava than 33.7.2-jre is available: 33.8.0-jre"
+        errorLine1="guava = &quot;33.7.2-jre&quot;"
+        errorLine2="        ~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="17"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.google.protobuf than 0.10.0 is available: 0.10.1"
+        errorLine1="google-protobuf = &quot;com.google.protobuf:0.10.0&quot;"
+        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="35"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.diffplug.spotless than 8.10.4 is available: 8.12.0"
+        errorLine1="diffplug-spotless = &quot;com.diffplug.spotless:8.10.4&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="38"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.12.0 is available: 1.13.0"
+        errorLine1="kotlinx-serialization-json = &quot;org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0&quot;"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="119"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.google.errorprone:error_prone_annotations than 2.51.0 is available: 2.53.0"
+        errorLine1="errorprone-annotations = &quot;com.google.errorprone:error_prone_annotations:2.51.0&quot;"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="146"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of net.bytebuddy:byte-buddy than 1.18.16-jdk5 is available: 1.18.17"
+        errorLine1="mockito-robolectric-bytebuddy = &quot;net.bytebuddy:byte-buddy:1.18.16-jdk5&quot;"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="158"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of net.bytebuddy:byte-buddy-agent than 1.18.16-jdk5 is available: 1.18.17"
+        errorLine1="mockito-robolectric-bytebuddy-agent = &quot;net.bytebuddy:byte-buddy-agent:1.18.16-jdk5&quot;"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="$HOME/home-ux-015/gradle/libs.versions.toml"
+            line="159"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. `R.foo.bar`) than by name (e.g. `getIdentifier(&quot;bar&quot;, &quot;foo&quot;, null)`)."
+        errorLine1="                final int id = resources.getIdentifier(iconRes.resourceName, null, null);"
+        errorLine2="                                         ~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/BaseIconFactory.java"
+            line="161"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="UnclosedTrace"
+        message="The `beginSection()` call is not always closed with a matching `endSection()` because the code in between may throw an exception"
+        errorLine1="        Trace.beginSection(&quot;loadIconIndividually&quot;)"
+        errorLine2="              ~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/cache/BaseIconCache.kt"
+            line="502"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.TIRAMISU)` instead of `@TargetApi` to propagate the requirement to callers of `createBadgedIconBitmap`"
+        errorLine1="    @TargetApi(Build.VERSION_CODES.TIRAMISU)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/BaseIconFactory.java"
+            line="218"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.P)` instead of `@TargetApi` to propagate the requirement to callers of `createHardwareBitmap`"
+        errorLine1="    @TargetApi(Build.VERSION_CODES.P)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/BitmapRenderer.java"
+            line="42"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.TIRAMISU)` instead of `@TargetApi` to propagate the requirement to callers of `newIcon`"
+        errorLine1="        @TargetApi(Build.VERSION_CODES.TIRAMISU)"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/ClockDrawableWrapper.java"
+            line="317"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.TIRAMISU)` instead of `@TargetApi` to propagate the requirement to callers of `loadCalendarDrawable`"
+        errorLine1="    @TargetApi(Build.VERSION_CODES.TIRAMISU)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="211"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.TIRAMISU)` instead of `@TargetApi` to propagate the requirement to users of `MonoIconThemeController`"
+        errorLine1="@TargetApi(Build.VERSION_CODES.TIRAMISU)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/mono/MonoIconThemeController.kt"
+            line="49"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.TIRAMISU)` instead of `@TargetApi` to propagate the requirement to users of `MonochromeIconFactory`"
+        errorLine1="@TargetApi(Build.VERSION_CODES.TIRAMISU)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/MonochromeIconFactory.java"
+            line="46"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.P)` instead of `@TargetApi` to propagate the requirement to users of `SimpleIconCache`"
+        errorLine1="@TargetApi(Build.VERSION_CODES.P)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src_full_lib/com/android/launcher3/icons/SimpleIconCache.java"
+            line="43"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="Recycle"
+        message="This `TypedArray` should be recycled after use with `#recycle()`"
+        errorLine1="            return resources.obtainTypedArray(arrayId).getResourceId(getDay(), ID_NULL);"
+        errorLine2="                             ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/IconProvider.java"
+            line="275"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="        if (Build.VERSION.SDK_INT >= VERSION_CODES.O &amp;&amp; source.getConfig() == Config.HARDWARE) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/BitmapRenderer.java"
+            line="60"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX function `createBitmap` instead?"
+        errorLine1="        val LOW_RES_ICON: Bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ALPHA_8)"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/BitmapInfo.kt"
+            line="258"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Bitmap.get` instead?"
+        errorLine1="                val argb = bitmap.getPixel(x, y)"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/ColorExtractor.kt"
+            line="52"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Canvas.withSave` instead?"
+        errorLine1="            val count = canvas.save()"
+        errorLine2="                        ~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/FastBitmapDrawable.kt"
+            line="100"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX function `createBitmap` instead?"
+        errorLine1="    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/unbolt/home/icons/IconPreferences.kt"
+            line="81"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX function `createBitmap` instead?"
+        errorLine1="        var monoBitmap = Bitmap.createBitmap(icon.width, icon.height, ALPHA_8)"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/mono/MonoIconThemeController.kt"
+            line="112"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Int.toDrawable` instead?"
+        errorLine1="        return monoDrawable?.let { AdaptiveIconDrawable(ColorDrawable(colors[0]), it) }"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/mono/MonoIconThemeController.kt"
+            line="150"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Int.toDrawable` instead?"
+        errorLine1="        private val mCrop = AdaptiveIconDrawable(ColorDrawable(Color.BLACK), null)"
+        errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/mono/MonoIconThemeController.kt"
+            line="157"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `Canvas.withSave` instead?"
+        errorLine1="            val saveCount = canvas.save()"
+        errorLine2="                            ~~~~~~~~~~~~~">
+        <location
+            file="src/com/android/launcher3/icons/mono/MonoIconThemeController.kt"
+            line="161"
+            column="29"/>
+    </issue>
+
+</issues>

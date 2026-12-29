@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dock specs for 240dp-class displays (Rabbit R1: 240x320 dp).
+     No gap between the search bar and the dock icons and a 2dp edge padding:
+     every dp the dock does not use is a dp the 5 workspace rows can use. -->
+<hotseatSpecs xmlns:launcher="http://schemas.android.com/apk/res-auto">
+    <specs launcher:maxAspectRatio="@dimen/aspect_ratio_portrait">
+        <hotseatSpec
+            launcher:dimensionType="height"
+            launcher:maxAvailableSize="9999dp">
+            <hotseatQsbSpace launcher:fixedSize="0dp"/>
+            <edgePadding launcher:fixedSize="2dp"/>
+        </hotseatSpec>
+    </specs>
+    <specs launcher:maxAspectRatio="@dimen/aspect_ratio_landscape">
+        <hotseatSpec
+            launcher:dimensionType="width"
+            launcher:maxAvailableSize="9999dp">
+            <hotseatQsbSpace launcher:fixedSize="0dp"/>
+            <edgePadding launcher:fixedSize="2dp"/>
+        </hotseatSpec>
+    </specs>
+</hotseatSpecs>

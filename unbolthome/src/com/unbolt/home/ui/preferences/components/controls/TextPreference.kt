@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.ui.preferences.components.controls
+
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.unbolt.home.preferences.PreferenceAdapter
+import com.unbolt.home.ui.ModalBottomSheetContent
+import com.unbolt.home.ui.preferences.components.layout.PreferenceTemplate
+import com.unbolt.home.ui.theme.UnboltHomeTheme
+import com.unbolt.home.ui.util.bottomSheetHandler
+import com.unbolt.home.ui.util.preview.PreferenceGroupPreviewContainer
+import com.unbolt.home.ui.util.preview.PreviewUnboltHome
+import com.unbolt.home.launcher.util.MSDLPlayerWrapper
+import com.google.android.msdl.data.model.MSDLToken
+
+@Composable
+fun TextPreference(
+    adapter: PreferenceAdapter<String>,
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    description: (String) -> String? = { it },
+) {
+    val value = adapter.state.value
+    TextPreference(
+        value = value,
+        onChange = adapter::onChange,
+        label = label,
+        description = description,
+        enabled = enabled,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun TextPreference(
+    value: String,
+    onChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    description: (String) -> String? = { it },
+) {
+    val mMSDLPlayerWrapper = MSDLPlayerWrapper.INSTANCE.get(LocalContext.current)
+    val bottomSheetHandler = bottomSheetHandler
+    PreferenceTemplate(
+        title = { Text(text = label) },
+        modifier = modifier,
+        enabled = enabled,
+        description = description(value)?.let {
+            {
+                Text(
+                    text = it,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        onClick = if (enabled) {
+            {
+                mMSDLPlayerWrapper.playToken(MSDLToken.TAP_MEDIUM_EMPHASIS)
+                bottomSheetHandler.show {
+                    TextPreferenceDialog(
+                        title = label,
+                        initialValue = value,
+                        onDismissRequest = { bottomSheetHandler.hide() },
+                        onConfirm = onChange,
+                    )
+                }
+            }
+        } else {
+            null
+        },
+    )
+}
+
+@Composable
+fun TextPreferenceDialog(
+    title: String,
+    initialValue: String,
+    onDismissRequest: () -> Unit,
+    onConfirm: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var value by remember { mutableStateOf(initialValue) }
+    ModalBottomSheetContent(
+        modifier = modifier,
+        title = { Text(text = title) },
+        text = {
+            OutlinedTextField(
+                value = value,
+                onValueChange = { value = it },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+            )
+        },
+        buttons = {
+            OutlinedButton(
+                onClick = onDismissRequest,
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(text = stringResource(id = android.R.string.cancel))
+            }
+            Spacer(modifier = Modifier.requiredWidth(8.dp))
+            Button(
+                onClick = {
+                    onDismissRequest()
+                    onConfirm(value)
+                },
+                shapes = ButtonDefaults.shapes(),
+            ) {
+                Text(text = stringResource(id = android.R.string.ok))
+            }
+        },
+    )
+}
+
+@PreviewUnboltHome
+@Composable
+private fun TextPreferencePreview() {
+    UnboltHomeTheme {
+        PreferenceGroupPreviewContainer {
+            TextPreference(
+                value = "Value",
+                onChange = {},
+                label = "Label",
+            )
+        }
+    }
+}

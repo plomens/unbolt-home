@@ -1,0 +1,1 @@
+Unbolt Home 0.21.69: redrawn detailed high-res launcher icon, brighter with a baked neon glow (default, dark, green, violet and monochrome variants).

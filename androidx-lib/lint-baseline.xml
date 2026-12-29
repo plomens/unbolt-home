@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.4.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.4.1)" variant="all" version="9.4.1">
+
+    <issue
+        id="TextConcatSpace"
+        message="Missing space between &quot;before&quot; on the previous line and &quot;the&quot; here? Resulting string is &quot;beforethe&quot;."
+        errorLine1="                    + &quot;the animation.&quot;);"
+        errorLine2="                      ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidx/dynamicanimation/animation/DynamicAnimation.java"
+            line="494"
+            column="23"/>
+        <location
+            file="src/androidx/dynamicanimation/animation/DynamicAnimation.java"
+            line="493"
+            column="53"
+            message="Previous text here"/>
+    </issue>
+
+    <issue
+        id="TextConcatSpace"
+        message="Missing space between &quot;animation&quot; on the previous line and &quot;handler&quot; here? Resulting string is &quot;animationhandler&quot;."
+        errorLine1="                    + &quot;handler should not be set at this timming&quot;);"
+        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidx/dynamicanimation/animation/DynamicAnimation.java"
+            line="790"
+            column="23"/>
+        <location
+            file="src/androidx/dynamicanimation/animation/DynamicAnimation.java"
+            line="789"
+            column="47"
+            message="Previous text here"/>
+    </issue>
+
+    <issue
+        id="VisibleForTests"
+        message="This method should only be accessed from tests or within private scope"
+        errorLine1="        float durationScale = getAnimationHandler().getDurationScale();"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidx/dynamicanimation/animation/DynamicAnimation.java"
+            line="679"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="VisibleForTests"
+        message="This method should only be accessed from tests or within private scope"
+        errorLine1="        if (!getAnimationHandler().isCurrentThread()) {"
+        errorLine2="             ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidx/dynamicanimation/animation/SpringAnimation.java"
+            line="226"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="    @RequiresApi(24)"
+        errorLine2="    ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/androidx/dynamicanimation/animation/FloatPropertyCompat.java"
+            line="55"
+            column="5"/>
+    </issue>
+
+</issues>

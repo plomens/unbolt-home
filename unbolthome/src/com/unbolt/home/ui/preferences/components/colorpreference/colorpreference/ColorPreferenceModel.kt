@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright 2026, Unbolt Inc.
+
+package com.unbolt.home.ui.preferences.components.colorpreference
+
+import androidx.annotation.StringRes
+import androidx.datastore.preferences.core.Preferences
+import com.unbolt.home.theme.color.ColorOption
+import com.patrykmichalik.opto.domain.Preference
+
+data class ColorPreferenceModel(
+    val prefObject: Preference<ColorOption, String, Preferences.Key<String>>,
+    @StringRes val labelRes: Int,
+    val dynamicEntries: List<ColorPreferenceEntry<ColorOption>>,
+)

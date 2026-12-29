@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026, Unbolt Inc.
+    Licensed under the GPL-3.0-or-later.
+-->
+<resources>
+    <!--
+        Recents on small screens (Rabbit R1: 240x320dp, the QVGA bucket).
+        The carousel card here is ~150dp wide (70% of 240dp, clamped by height):
+        - 16dp of page gap leaves only ~20dp of the next card visible; 8dp doubles
+          the peek without shrinking the card.
+        - the app chip header is 216dp expanded / 156dp collapsed, i.e. wider
+          than the card itself; 140dp/124dp fit inside it with its 4dp start
+          margin and still leave room for the title.
+    -->
+    <dimen name="overview_page_spacing">8dp</dimen>
+    <dimen name="task_thumbnail_icon_menu_expanded_width">140dp</dimen>
+    <dimen name="task_thumbnail_icon_menu_collapsed_width">124dp</dimen>
+</resources>

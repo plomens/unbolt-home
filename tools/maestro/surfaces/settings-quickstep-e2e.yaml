@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright 2026, Unbolt Inc.
+# E2E: every Recents (Quickstep) control is exercised and left in its original
+# state. Sliders are not exercised and Reset to stock is skipped (it discards
+# the user's motion tuning).
+appId: com.unbolt.home.play
+name: settings-quickstep-e2e - Recents controls exercised and restored
+---
+- runFlow: "../common/open-settings-dashboard.yaml"
+- scrollUntilVisible:
+    element:
+      text: "Animations"
+    direction: DOWN
+- tapOn:
+    text: "Animations"
+    index: 0
+- extendedWaitUntil:
+    visible: "Translucent background"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "Translucent background"
+    direction: UP
+# Translucent background.
+- tapOn: "Translucent background"
+- tapOn: "Translucent background"
+# Grid task changer.
+- tapOn: "Grid task changer"
+- tapOn: "Grid task changer"
+# Custom screen corner radius.
+- scrollUntilVisible:
+    element:
+      text: "Custom screen corner radius"
+    direction: DOWN
+- tapOn: "Custom screen corner radius"
+- tapOn: "Custom screen corner radius"
+# Show taskbar.
+- scrollUntilVisible:
+    element:
+      text: "Show taskbar"
+    direction: DOWN
+- tapOn: "Show taskbar"
+- tapOn: "Show taskbar"
+# Back returns to the settings dashboard: the app is still responsive.
+- pressKey: back
+- scrollUntilVisible:
+    element:
+      text: "Search every setting.*"
+    direction: UP
